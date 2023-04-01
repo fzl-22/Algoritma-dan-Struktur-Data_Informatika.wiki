@@ -1,1 +1,2 @@
 [Home](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki)
+[Modul 1. Array](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-1)
