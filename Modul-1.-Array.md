@@ -100,7 +100,7 @@ Jika kode di atas di jalankan maka kita akan mendapatkan nilai sebagai berikut :
 ```
 Nilai ini array index 2,1 adalah : 9
 ```
-## Array Multidimensi 
+## Array Multidimensi dan Array of String
 ![array 3 dimensi](https://media.geeksforgeeks.org/wp-content/uploads/3D-array.jpg)
 Array multi-dimensi dapat disebut sebagai array yang menyimpan data homogen dalam bentuk tabel. Data dalam array multidimensi umumnya disimpan dalam urutan baris-mayor dalam memori. Bentuk umum array multidimensi adalah :
 ```C
@@ -117,7 +117,7 @@ Misalnya:
 1. Array int x[10][20] dapat menyimpan total (10*20) = 200 elemen.
 2. array int x[5][10][20] dapat menyimpan total (5*10*20) = 1000 elemen.
 
-##Array of String 
+## Array of String 
 Dari awal kita menggunakan array dengan tipe data berupa angka numerik. Pada array of String sendiri kita dapat membuat sebuah array untuk character dengan cara seperti : 
 ```C
 char arr[3][10] = {"Hallo", "Gojo", "Satoru"};
