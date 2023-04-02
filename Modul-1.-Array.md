@@ -170,7 +170,7 @@ Nilai array x[2][2] adalah : 4
 Nilai array x[2][3] adalah : 5 
 ```
 
-## Mengupdate nilai suatu array 
+## 2. Mengupdate nilai suatu array 
 contoh : 
 ```C
 int x[5] = {6, 8, 10, 12, 15};
