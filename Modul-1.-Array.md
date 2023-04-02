@@ -114,8 +114,8 @@ size1,size2...: Ukuran array setiap dimensi
 ### Ukuran array multidimensi
 Jumlah total elemen yang dapat disimpan dalam array multidimensi dapat dihitung dengan mengalikan ukuran semua dimensi.
 Misalnya:
-1. Array int x[10][20] dapat menyimpan total (10*20) = 200 elemen.
-2. array int x[5][10][20] dapat menyimpan total (5*10*20) = 1000 elemen.
+1. Array int x[10][20] dapat menyimpan total (10 * 20) = 200 elemen.
+2. array int x[5][10][20] dapat menyimpan total (5 * 10 * 20) = 1000 elemen.
 
 ## Array of String 
 Dari awal kita menggunakan array dengan tipe data berupa angka numerik. Pada array of String sendiri kita dapat membuat sebuah array untuk character dengan cara seperti : 
