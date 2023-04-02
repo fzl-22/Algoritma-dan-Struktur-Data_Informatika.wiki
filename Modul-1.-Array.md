@@ -5,7 +5,7 @@ Pembahasan Materi :
 4. Pendeklarasian Array 
 - Array 1 Dimensi 
 - Array 2 Dimensi 
-- Array Multidimensi
+- Array Multidimensi dan Array of String
 5. Mengubah nilai dalam Array 
 
 # **Apa itu Array?**
@@ -117,6 +117,24 @@ Misalnya:
 1. Array int x[10][20] dapat menyimpan total (10*20) = 200 elemen.
 2. array int x[5][10][20] dapat menyimpan total (5*10*20) = 1000 elemen.
 
+##Array of String 
+Dari awal kita menggunakan array dengan tipe data berupa angka numerik. Pada array of String sendiri kita dapat membuat sebuah array untuk character dengan cara seperti : 
+```C
+char arr[3][10] = {"Hallo", "Gojo", "Satoru"};
+// karena di dalam bahasa C tidak terdapat tipe data String maka digunakan tipe data char
+// dengan begitu batas character dalam suatu array adalah 10 
+for (int i = 0; i < 3; i++)
+  {
+    printf("%s\n", arr[i]);
+  }
+```
+Apabila kita menjalankan kode di atas maka di dapatkan hasil : 
+```
+Hallo
+Gojo
+Satoru
+```
+
 # Mengubah nilai dalam array 
 
 ## 1. Menambahkan nilai dengan perulangan
@@ -150,4 +168,39 @@ Nilai array x[2][0] adalah : 2
 Nilai array x[2][1] adalah : 3 
 Nilai array x[2][2] adalah : 4 
 Nilai array x[2][3] adalah : 5 
+```
+
+## Mengupdate nilai suatu array 
+contoh : 
+```C
+int x[5] = {6, 8, 10, 12, 15};
+    printf("Nilai array x : ");
+    for(int i = 0; i <5;i++){
+        printf("%i ,",x[i]);
+    }
+    int Cari, New;
+    printf("\nMasukkan elemen array yang ingin dirubah : ");
+    scanf("%i", &Cari);
+    //misal 15
+    printf("\nMasukkan nilai elemen yang baru : ");
+    scanf("%i", &New);
+    //misal 12
+    for(int i = 0; i<5; i ++){
+        if(x[i]==Cari){
+            x[i]=New;
+        }
+    }
+    printf("\nNilai array x yang telah di update adalah : ");
+    for(int i = 0; i <5;i++){
+        printf("%i ,",x[i]);
+    }
+```
+Maka hasilnya adalah : 
+```
+Nilai array x : 6 ,8 ,10 ,12 ,15 ,
+Masukkan elemen array yang ingin dirubah : 15
+
+Masukkan nilai elemen yang baru : 14
+
+Nilai array x yang telah di update adalah : 6 ,8 ,10 ,12 ,14 ,
 ```
