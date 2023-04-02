@@ -38,7 +38,7 @@ dataType arrayName[arraySize];
 ```
 misalnya : 
 ```c
-float iniArray[10]
+float iniArray[10];
 ```
 keterangan  : 
 1. dataType disesuaikan dengan isi array 
@@ -78,7 +78,76 @@ Hasil dari kode di atas akan menampilkan hasil sebagai berikut :
 ```
 Nilai arr4 pada index 4 adalah 0
 ```
+## Array 2 Dimensi
+![Array 2 Dimensi](https://media.geeksforgeeks.org/wp-content/uploads/two-d.png)
 
+Array 2 dimensi adalah array yang memiliki dua nilai indeks. Bentuk umum untuk array dua dimensi adalah: 
+```C
+dataType arrayName[x][y];
+```
+Keterangan : 
+dataType: Tipe data yang akan disimpan dalam array
+arrayName: nama Array
+x: Jumlah baris
+y: Jumlah kolom
+misalnya : 
+```C
+int iniArray[3][4] = {{0,1,2,3}, {4,5,6,7}, {8,9,10,11}};
 
+printf("Nilai ini array index 2,1 adalah : %i", iniArray[0][1]);
+```
+Jika kode di atas di jalankan maka kita akan mendapatkan nilai sebagai berikut :
+```
+Nilai ini array index 2,1 adalah : 9
+```
+## Array Multidimensi 
+![array 3 dimensi](https://media.geeksforgeeks.org/wp-content/uploads/3D-array.jpg)
+Array multi-dimensi dapat disebut sebagai array yang menyimpan data homogen dalam bentuk tabel. Data dalam array multidimensi umumnya disimpan dalam urutan baris-mayor dalam memori. Bentuk umum array multidimensi adalah :
+```C
+dataType arrayName[size1][size2]...[sizeN];
+```
+Keterangan : 
+dataType: Tipe data yang akan disimpan dalam array
+arrayName: nama Array
+size1,size2...: Ukuran array setiap dimensi
 
+### Ukuran array multidimensi
+Jumlah total elemen yang dapat disimpan dalam array multidimensi dapat dihitung dengan mengalikan ukuran semua dimensi.
+Misalnya:
+1. Array int x[10][20] dapat menyimpan total (10*20) = 200 elemen.
+2. array int x[5][10][20] dapat menyimpan total (5*10*20) = 1000 elemen.
 
+# Mengubah nilai dalam array 
+
+## 1. Menambahkan nilai dengan perulangan
+Biasanya kita menginisialisi nilai dalam array satu persatu itu, namun ketika kita ingin memasukkan data dalam jumlah besar ke dalam array biasanya perulangan dapat digunakan untuk mengefisienkan kode kita. misal membuat array satu dimensi yang berisi nilai 1 - 100 maka dapat digunakan perulangan. Di bawah ini adalah contoh penggunaan perulangan untuk mengisi array 2 dimensi : 
+```C
+   int x[3][4];
+
+    for(int i = 0; i < 3; i++){
+        for(int j = 0; j < 4; j++){
+            x[i][j] = i + j;
+        }
+    }
+    
+    for(int i = 0; i < 3; i++){
+        for(int j = 0; j < 4; j++){
+            printf("Nilai array x[%i][%i] adalah : %i \n",i,j,x[i][j] = i + j);
+        }
+    }
+```
+Kode di atas akan menghasilkan : 
+```
+Nilai array x[0][0] adalah : 0 
+Nilai array x[0][1] adalah : 1 
+Nilai array x[0][2] adalah : 2 
+Nilai array x[0][3] adalah : 3 
+Nilai array x[1][0] adalah : 1 
+Nilai array x[1][1] adalah : 2 
+Nilai array x[1][2] adalah : 3 
+Nilai array x[1][3] adalah : 4 
+Nilai array x[2][0] adalah : 2 
+Nilai array x[2][1] adalah : 3 
+Nilai array x[2][2] adalah : 4 
+Nilai array x[2][3] adalah : 5 
+```
