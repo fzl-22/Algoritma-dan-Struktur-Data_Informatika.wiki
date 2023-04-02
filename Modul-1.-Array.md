@@ -132,7 +132,7 @@ Biasanya kita menginisialisi nilai dalam array satu persatu itu, namun ketika ki
     
     for(int i = 0; i < 3; i++){
         for(int j = 0; j < 4; j++){
-            printf("Nilai array x[%i][%i] adalah : %i \n",i,j,x[i][j] = i + j);
+            printf("Nilai array x[%i][%i] adalah : %i \n",i,j,x[i][j]);
         }
     }
 ```
