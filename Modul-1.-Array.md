@@ -22,6 +22,7 @@ Kita dapat menggunakan variabel normal (var1, var2, var3, ..) ketika kita menggu
 
 ## Kelebihan 
 1. Code Optimization: kita dapat mengambil atau mengurutkan data secara efisien.
+> Note : Pengambilan data pada index berapapun di dalam arrau hanya membutuhkan kompleksitas waktu O(1).
 2. Easy to Access: Kita bisa mendapatkan data apa pun yang terletak di posisi indeks.
 ## Kekurangan
 1. Size Limit : Kita hanya dapat menyimpan ukuran elemen tetap dalam array. Ukuran itu tidak bisa bertambah saat runtime*.
@@ -178,16 +179,16 @@ int x[5] = {6, 8, 10, 12, 15};
     for(int i = 0; i <5;i++){
         printf("%i ,",x[i]);
     }
-    int Cari, New;
+    int cari, new;
     printf("\nMasukkan elemen array yang ingin dirubah : ");
-    scanf("%i", &Cari);
+    scanf("%i", &cari);
     //misal 15
     printf("\nMasukkan nilai elemen yang baru : ");
-    scanf("%i", &New);
+    scanf("%i", &new);
     //misal 12
     for(int i = 0; i<5; i ++){
-        if(x[i]==Cari){
-            x[i]=New;
+        if(x[i]==cari){
+            x[i]=cew;
         }
     }
     printf("\nNilai array x yang telah di update adalah : ");
