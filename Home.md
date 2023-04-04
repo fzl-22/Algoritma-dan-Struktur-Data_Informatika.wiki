@@ -1,3 +1,5 @@
 Welcome to the Algoritma-dan-Struktur-Data_Informatika wiki!
 
-Daftar Modul : 
+# Daftar Modul : 
+- [Modul 0. Pendahuluan](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-0.-Pendahuluan) 
+- [Modul 1. Array](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-1.-Array)
