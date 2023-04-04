@@ -208,3 +208,7 @@ Masukkan nilai elemen yang baru : 14
 
 Nilai array x yang telah di update adalah : 6 ,8 ,10 ,12 ,14 ,
 ```
+
+# Referensi
+- [Programiz](https://www.programiz.com/c-programming/c-arrays)
+- [GeeksforGeeks](https://www.geeksforgeeks.org/c-arrays/)
