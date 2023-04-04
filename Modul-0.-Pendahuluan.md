@@ -1,5 +1,7 @@
 # Definisi Struktur Data
-Struktur data adalah suatu cara untuk menyusun suatu atau sekumpulan data secara sistematis sehingga dapat digunakan secara efisien. `Data` sendiri merupakan suatu kuantitas, karakter atau simbol yang dapat dikenai operasi seperti disimpan dan ditransimiskan di dalam sebuah komputer. Dengan mengimplementasikan suatu struktur data kepada data maka dapat dihasilkan arti atau kebermanfaatan dari suatu atau sekumpulan data tersebut. Pada tahap ini data yang memiliki arti tersebut disebut dengan `informasi`.
+Struktur data adalah suatu cara untuk menyusun suatu atau sekumpulan data secara sistematis sehingga dapat digunakan secara efisien. Efisien dalam hal ini berpatokan pada kompleksitas ruang dan kompleksitas waktu. Efisiensi sendiri kembali kepada kebutuhan dari program.
+
+`Data` sendiri dalam konteks pemrograman merupakan suatu kuantitas, karakter atau simbol yang dapat dikenai operasi seperti disimpan dan ditransimiskan di dalam sebuah komputer. Dengan mengimplementasikan suatu struktur data kepada data maka dapat dihasilkan arti atau kebermanfaatan dari suatu atau sekumpulan data tersebut. Pada tahap ini data yang memiliki arti tersebut disebut dengan `informasi`.
 
 Contoh:
 ``````
@@ -27,5 +29,3 @@ Dengan mengimplementasikan struktur data maka kita dapat mengatur data secara ef
 **Secara waktu pendeklarasian**, struktur data terbagi menjadi `static` dan `dynamic` data structure.
 1. Static Data Structure, melakukan alokasi memori ketika compile time sehingga ukuran dari memori tidak dapat dirubah. Keuntungan dari struktur data ini adalah lebih cepat dalam melakukan pengaksesan data. Contoh : Array
 2. Dynamic Data Structure, melakukan alokasi memori ketika run time atau ketika program berjalan. Dengan menggunakan struktur data ini maka waktu pengaksesan data akan lebih lambat tetapi akan lebih cepat dalam melakukan insert dan delete data. Contoh : Linked List dan Dynamic Array
-
-  
