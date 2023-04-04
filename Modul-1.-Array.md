@@ -55,6 +55,9 @@ int main(void)
 {    
     // 1. Deklarasi Array dengan menspesifikasikan ukuran array
     int arr1[10];
+    arr1[0] = 1;
+    arr1[1] = 2;
+    arr1[2] = 3;
     // Deklarasi ukuran array dengan menggunakan variable
     int n = 10;
     int arr2[n];
