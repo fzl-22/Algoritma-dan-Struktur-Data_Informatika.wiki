@@ -200,7 +200,7 @@ Pada gamabar di atas terdapat 2 buah stack frame yaitu int main yang berisi vari
 Namun, kita juga dapat mengubah nilai pada fungsi utama tanpa melakukan return value yaitu menggunakan konsep `pass by refference`.
 
 ## 2.3 Pass by Reference
-Pemanggilan dengan referensi (Pass By Reference) merupakan upaya untuk meneruskan alamat dari suatu variabel ke dalam fungsi. Cara ini dapat dipakai untuk mengubah isi suatu variabel di luar fungsi.
+Pemanggilan dengan referensi (Pass By Reference) merupakan penggunaan pointer sebagai parameter fungsi atau prosedur. Dengan menggunakan pointer sebagai paramter dan alamat memori suatu variabel sebagai argumen maka dimungkinkan untuk melakukan manipulasi dan mengakses nilai variabel di fungsi utama pada fungsi atau prosedur tanpa melakukan pengembalian nilai. Hal tersebut karena yang dikirimkan sebagai argumen bukan lagi salinan dari value variabel tetapi alamat dari variabel yang dapat diakses dan mendapatkan nilai asli dari variabel bukan salinannya. 
 ````C
 // membuat prosedur dengan parameter berupa pointer
 void tambah_5 (int *angka){
@@ -218,4 +218,5 @@ int main (){
     printf("\nNilai setelah ditambah adalah %d",nilai);
 }
 ````
+Konsep yang biasa digunakan sebelumnya adalah `Pass by Value` atau mengirimkan salinan nilai suatu variabel untuk diolah, dengan mengirimkan valuenya saja maka tidak akan mempengaruhi variabel aslinya sehingga diperlukan return value.
  
