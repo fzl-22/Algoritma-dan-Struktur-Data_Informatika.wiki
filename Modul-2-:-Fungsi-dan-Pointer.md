@@ -126,3 +126,16 @@ printf("%d",angka);
 Output dari program di atas adalah sebuah alamat memori awal dari sebuah baris blok memori yang dialokasikan ketika compile time. Hal ini juga yang menjawab kenapa indeks array berawalan 0 dan kenapa pengaksesan array membutuhkan O(1) atau constant time. Lebih jelasnya perhatikan ilustrasi berikut:
 
 ![](https://media.geeksforgeeks.org/wp-content/uploads/20210322122448/1DDynamicArray.png)
+
+Pada contoh di atas setiap indeks memiliki alamat memori dengan selisih 4 byte. Oleh karena itu ketika mengakses indeks[4], yang sebenarnya terjadi adalah mengakses menggunakan pointer `alamat memori awal + 4 * 4 byte` sehingga indeks[4] sama saja dengan *ptr + 4. Oleh karena itu indeks dimulai dari 0, karena untuk mengakses memori awal atau indeks 0 sama saja dengan `alamat memori awal + 0` sehingga tidak terjadi perpindahan memori. Oleh karena itu hasil dari kode program di bawah ini akan sama:
+```C
+#include <stdio.h>
+
+int main()
+{
+    int angka[5] = {1, 2, 3, 4, 5};
+    printf("*angka   = %d\n", *angka);
+    printf("angka[0] = %d\n", angka[0]);
+}
+```  
+Lihat dan analisis hasilnya dan presentasikan di depan kelas!!
