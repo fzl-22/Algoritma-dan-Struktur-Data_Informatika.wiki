@@ -198,4 +198,24 @@ Secara sederhana ketika program berjalan maka akan dilakukan pengalokasian `stac
 Pada gamabar di atas terdapat 2 buah stack frame yaitu int main yang berisi variabel lokal di int main dan multiply yang berisi variabel lokal di fungsi multiply. Ketika kita melakukan return value maka nilai dari stack frame multiply akan dikirimkan terlebih dahulu ke stack frame int main sehingga nilai tersebut tidak hilang. Kenapa hilang? karena ketika fungsi tersebut selesai maka akan dilakukan operasi pop pada stack segment yaitu menghapus stack frame beserta isi dari stack frame tersebut. Hal ini juga yang akan menciptakan error segmentation error pada Dangling pointer. Oleh karena alasan tersebut variabel pada fungsi tidak dapat digunakan di int main yaitu karena operasi pop yang dilakukan oleh stack segmentation memory.
 
 Namun, kita juga dapat mengubah nilai pada fungsi utama tanpa melakukan return value yaitu menggunakan konsep `pass by refference`.
+
+## 2.3 Pass by Reference
+Pemanggilan dengan referensi (Pass By Reference) merupakan upaya untuk meneruskan alamat dari suatu variabel ke dalam fungsi. Cara ini dapat dipakai untuk mengubah isi suatu variabel di luar fungsi.
+````C
+// membuat prosedur dengan parameter berupa pointer
+void tambah_5 (int *angka){
+    *angka = *angka + 5;
+}
+
+int main (){
+    int nilai = 90;
+
+    printf("Nilai awal adalah %d", nilai);
+
+    /* memanggil prosedur tambah_5 dengan argumen disertai simbol ampersand `&` yang
+    digunakan untuk meneruskan alamat variabel nilai ke dalam prosedur tambah_5 */
+    tambah_5(&nilai);
+    printf("\nNilai setelah ditambah adalah %d",nilai);
+}
+````
  
