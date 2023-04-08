@@ -116,3 +116,13 @@ int *ptr = 10;
 /*  secara sengaja memberikan sembarang value, jika tidak ada alamat memori 
 dengan alamat 10 maka pointer tersebut aka menjadi wild pointer. */
 ``````
+## 1.4 Pointer dalam Array
+Sebelumnya dijelaskan bahwa array merupakan sebuah blok memori yang dialokasikan dengan panjang n dan dapat diakses menggunakan indeks. Namun, pernahkah terpikir kenapa kita dapat mengakses array melalui indeksnya? 
+Didalam pengaksesan indeks array sebenarnya terjadi operasi penambahan alamat memori dengan indeks yang dituju. Alamat memori ini disimpan oleh variabel array. Untuk lebih jelas maka perhatikan contoh berikut:
+```C
+int angka[10];
+printf("%d",angka);
+```
+Output dari program di atas adalah sebuah alamat memori awal dari sebuah baris blok memori yang dialokasikan ketika compile time. Hal ini juga yang menjawab kenapa indeks array berawalan 0 dan kenapa pengaksesan array membutuhkan O(1) atau constant time. Lebih jelasnya perhatikan ilustrasi berikut:
+
+![](https://media.geeksforgeeks.org/wp-content/uploads/20210322122448/1DDynamicArray.png)
