@@ -26,7 +26,9 @@ int *ptr = &x; // --> variabel ptr
 printf("ptr = %d\n",ptr);
 printf("ptr = %d\n",*ptr);
 ```
-Pada kode program di atas variabel ptr akan menyimpan nilai dari alamat memori variabel x yang kita coba akses menggunakan `&x`. Kemudian coba liat ouput dari program di atas. ptr akan mengoutputkan nilai berupa alamat memori variabel x dan *ptr akan mengouputkan 100  sesuai dengan nilai yang disimpan oleh variabel x yang dipointerkan.
+Pada kode program di atas variabel ptr akan menyimpan nilai dari alamat memori variabel x yang kita coba akses menggunakan `&x`. Kemudian coba liat ouput dari program di atas. ptr akan mengoutputkan nilai berupa alamat memori variabel x dan *ptr akan mengouputkan 100  sesuai dengan nilai yang disimpan oleh variabel x yang dipointerkan. Program di atas dapat diilustrasikan seperti gambar berikut:
+
+![](https://github.com/fzl-22/ALPRO-Informatika-ITTelkomSurabaya/raw/master/image/PENGENALAN%20POINTER.PNG)
 
 Pointer sendiri terlebih pada operator asterisk (*) tidak terbatas hanya satu operator saja, kita dapat menggunakan operator asterisk lebih dari satu. Penggunaan paling umum dari operator asterisk yang lebih dari satu adalah `double pointer`. Untuk lebih jelas perhatikan contoh berikut:
 ```C
