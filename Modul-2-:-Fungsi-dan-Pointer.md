@@ -138,4 +138,64 @@ int main()
     printf("angka[0] = %d\n", angka[0]);
 }
 ```  
-Lihat dan analisis hasilnya dan presentasikan di depan kelas!!
+Lihat dan analisis hasilnya dan presentasikan di depan kelas!!!
+
+# 2. Fungsi
+## 2.1 Definisi Fungsi dan Prosedur
+Pada semester sebelumnya kita telah membahas mengenai apa itu fungsi dan prosedur. Pada modul ini kita akan mencoba lebih dalam lagi mengenai fungsi dan prosedur terutama dalam kacamata struktur data. Fungsi dan prosedur keduanya merupakan sub program yang biasanya menjalankan tugas tertentu. Perbedaan di antara fungsi dan prosedur terletak dari ada tidaknya nilai kembalian dan ada tidaknya tipe data dari pendeklarasiannya. Untuk lebih jelaskan contoh dari fungsi dan prosedur berikut ini:
+```C
+// Fungsi
+int penjumlahan(int a, int b){
+/* a dan b merupakan parameter yang menampung 
+nilai kiriman dari argumen di mana fungsi tersebut dipanggil
+*/
+    int c = a + b; // operasi tertentu/khusus yang terjadi di dalam fungsi
+    return c; // --> nilai kembalian
+}
+
+// Prosedur
+void tampil(int a, int b){ 
+    int c = a + b;
+    printf("%d",c);
+}
+```
+Dapat dilihat dari contoh kode program di atas sudah cukup jelas menunjukkan perbedaan antara fungsi dan prosedur. Pada fungsi diberikan tipe data dari return value yang akan dikembalikan sedangkan pada prosedur dituliskan `void` yang menunjukkan bahwa prosedur tidak menghasilkan dan mengembalikan nilai apapun. Kemudian pada fungsi karena dia menghasilkan nilai, maka nilai kembalian tersebut perlulah ditampung dan disimpan. Untuk lebih jelasnya perhatikan ilustrasi berikut:
+
+![](https://runestone.academy/ns/books/published/fopp/_images/function_calls.gif)
+
+Return value haruslah disimpan di sebuah variabel agar dapat diproses kembali. Untuk lebih jelas perhatikan kode program di bawah ini:
+```C
+#include <stdio.h>
+
+int tambah(int a, int b)
+{
+   int hasil = a + b; 
+   return hasil;
+}
+
+int main()
+{
+    int hasil = tambah(1, 2);
+    printf("hasil = %d", hasil);
+}
+```
+Pada kode di atas nilai kembalian dari fungsi tambah berupa variabel hasil akan dikembalikan dan disimpan di dalam variabel hasil pada `int main()`. Dengan pengembalian tersebut dimungkinkan untuk nilai hasil dari penjumlahan a dan b di fungsi tambah ditampilkan pada `int main()`. 
+
+Namun, pernahkah berpikir kenapa menggunakan variabel hasil di fungsi tambah saja? kenapa nilai tersebut harus dikembalikan? Untuk menjawab hal tersebut maka mari kita bahas mengenai mekanisme fungsi dan prosedur dalam kacamata struktur data.
+
+## 2.2 Segmentasi Memori 
+Telah dibahas sebelum sebelumnya bahwa ketika sebuah program berjalan maka akan diaolokasikan sejumlah memori untuk menyimpan nilai - nilai yang muncul selama program tersebut berjalan. Lebih dalam lagi alokasi memori tersebut ternyata mempunyai pembagian dalam mengalokasikannya. Untuk lebih jelasnya perhatikan gambar berikut:
+
+![](https://open4tech.com/wp-content/uploads/2017/04/Memory_Layout.jpg)
+
+Gambar berikut merupakan visualisasi bagaimana sebuah memori dialokasikan ketika sebuah program berjalan. Pada mater kali ini kita akan berfokus pada `stack segmentation`. Tanpa disadari kita telah menggunakan struktur data stack selama ini, bahkan dari pertemuan pertama matkul alpro semester 1. 
+Penggunaan stack ini karena stack segmentation ini sendiri merupakan segmen yang digunakan untuk menyimpan data sementara yang dibutuhkan oleh fungsi-fungsi dalam program. Data di dalam segmen ini ditempatkan secara dinamis saat program berjalan, seperti nilai-nilai dari variabel lokal dan alamat pengembalian fungsi. Segmen ini bersifat read-write, artinya data di dalam segmen ini dapat dibaca dan diubah oleh program.
+
+Secara sederhana ketika program berjalan maka akan dilakukan pengalokasian `stack frame` yaitu area pengalokasian memori dari suatu fungsi yang pada hal ini adalah fungsi utama `int main()`, di dalam stack frame ini akan dialokasikan memori untuk variabel variabel lokal di dalam fungsi tersebut. Kemudian, stack frame akan terbentuk setiap pemanggilan fungsi dilakukan dan akan dihapus ketika fungsi tersebut selesai dijalankan. Untuk lebih jelasnya perhatikan gambar berikut:
+
+![image](https://user-images.githubusercontent.com/94579033/230710211-dc227d36-9309-4222-a01f-5e6df38c5112.png)
+
+Pada gamabar di atas terdapat 2 buah stack frame yaitu int main yang berisi variabel lokal di int main dan multiply yang berisi variabel lokal di fungsi multiply. Ketika kita melakukan return value maka nilai dari stack frame multiply akan dikirimkan terlebih dahulu ke stack frame int main sehingga nilai tersebut tidak hilang. Kenapa hilang? karena ketika fungsi tersebut selesai maka akan dilakukan operasi pop pada stack segment yaitu menghapus stack frame beserta isi dari stack frame tersebut. Hal ini juga yang akan menciptakan error segmentation error pada Dangling pointer. Oleh karena alasan tersebut variabel pada fungsi tidak dapat digunakan di int main yaitu karena operasi pop yang dilakukan oleh stack segmentation memory.
+
+Namun, kita juga dapat mengubah nilai pada fungsi utama tanpa melakukan return value yaitu menggunakan konsep `pass by refference`.
+ 
