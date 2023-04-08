@@ -112,5 +112,7 @@ Wild pointer merupakan pointer yang merujuk pada alamat memori yang tidak ada. N
 
 Contoh dari wild pointer adalah sebagai berikut:
 ``````C
-int *ptr = 10; // --> secara sengaja memberikan sembarang value, jika tidak ada alamat memori dengan alamat 10 maka pointer tersebut aka menjadi wild pointer.
+int *ptr = 10; 
+/*  secara sengaja memberikan sembarang value, jika tidak ada alamat memori 
+dengan alamat 10 maka pointer tersebut aka menjadi wild pointer. */
 ``````
