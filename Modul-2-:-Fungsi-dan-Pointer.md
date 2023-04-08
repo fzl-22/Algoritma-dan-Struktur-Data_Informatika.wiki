@@ -22,6 +22,33 @@ Adapun penggunaan dari 2 operator tersebut dapat dilihat dalam contoh pendeklara
 ```C
 int x = 100;
 int *ptr = &x; // --> variabel ptr
-```
 
+printf("ptr = %d\n",ptr);
+printf("ptr = %d\n",*ptr);
+```
+Pada kode program di atas variabel ptr akan menyimpan nilai dari alamat memori variabel x yang kita coba akses menggunakan `&x`. Kemudian coba liat ouput dari program di atas. ptr akan mengoutputkan nilai berupa alamat memori variabel x dan *ptr akan mengouputkan 100  sesuai dengan nilai yang disimpan oleh variabel x yang dipointerkan.
+
+Pointer sendiri terlebih pada operator asterisk (*) tidak terbatas hanya satu operator saja, kita dapat menggunakan operator asterisk lebih dari satu. Penggunaan paling umum dari operator asterisk yang lebih dari satu adalah `double pointer`. Untuk lebih jelas perhatikan contoh berikut:
+```C
+#include <stdio.h>
+
+int main()
+{
+    int x = 100;
+    int *ptr = &x;
+    int **ptr2 = &ptr;
+
+    printf("x      = %d\n", x);
+    printf("&x     = %d\n", &x);
+    printf("\n");
+    printf("ptr    = %d\n", ptr);
+    printf("*ptr   = %d\n", *ptr);
+    printf("&ptr   = %d\n", &ptr);
+    printf("\n");
+    printf("ptr2   = %d\n", ptr2);
+    printf("*ptr2  = %d\n", *ptr2);
+    printf("**ptr2 = %d\n", **ptr2);
+}
+```
+Coba program di atas di device masing - masing dan analisis hasilnya. Jelaskan hasil analisis di depan kelas!!
 
