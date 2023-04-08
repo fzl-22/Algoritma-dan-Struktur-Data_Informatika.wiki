@@ -71,7 +71,7 @@ Null pointer merupakan pointer yang tidak merujuk alamat memori dan memiliki nil
 
 ``````C
 char str[50];
-	FILE *fptr;
+	FILE *fptr = NULL;
 
 	fptr = fopen("file.txt", "w");
 
