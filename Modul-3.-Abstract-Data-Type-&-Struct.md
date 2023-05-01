@@ -1,5 +1,31 @@
 # Abstract Data Type & Struct
 
+## # Abstact Data Type
+Abstract Data Type, atau biasa disingkat ADT secara sederhana adalah tipe/objek dimana perilaku dari ADT tersebut didefinisikan oleh kumpulan nilai (value) dan kumpulan operasi. Abstract Data Type merupakan interface “abstrak” yang implementasinya disembunyikan dari user. Implementasi dari sebuah ADT bisa bermacam-macam, namun sebuah ADT selalu mempunyai maksud yang sama.
+
+Contohnya adalah Integer. Integer merupakan ADT, yang mempunyai nilai-nilai …,−2,−1,0,1,2,… dan operasi-operasi seperti penjumlahan, pengurangan, perkalian, pembagian dsb. Disini, user tidak perlu tahu bagaimana Integer diimplementasikan pada komputer. User hanya perlu tahu bahwa “there exist Integer”.
+
+### ADT vs Struktur Data
+ADT merupakan ranah logikal (menyediakan interface) dan dapat diimplementasikan dengan berbagai cara.
+Struktur Data adalah implementasi konkret dari ADT.
+
+**Contoh Analogi**
+
+Bayangkan “Kendaraan” sebagai sebuah ADT. “Kendaraan” dapat diimplementasikan dengan berbagai bentuk, bisa mobil, kereta, bus,dll.
+
+Contoh-contoh ADT yang sering dijumpai pada bahasa pemrograman.
+
+| Abstract Data Type | Implementasi Struktur Data |
+| ------------------ | -------------------------- |
+| List               | Dynamic Array/Linked List  |
+| Stack              | Linked List/Dynamic Array  |
+| Queue              | Linked List/Dynamic Array  |
+| Bitset             | Dynamic/Static Array       |
+| Priority Queue     | Linked List                |
+| Set dan Map        | Balanced Binary Search     |
+| (Unordered) Set dan Map | Balanced Binary Search Tree (AVL Tree) |
+| Graph              | Directed/Undirected Graph   |
+
 ## # Pengertian Struct (Structure)
 Sebelumnya, kita telah mempelajari bahwa array memungkinkan kita untuk menyimpan beberapa nilai yang memiliki tipe data yang serupa di satu variable, sedangkan 'struct' adalah kumpulan dari beberapa variabel dengan beragam tipe data yang dibungkus dalam satu variabel. Dengan kata lain, `struct` merepresentasiskan sebuah record.
 
@@ -262,3 +288,39 @@ void cetak (struct Buah *b){
     printf("Nama buah  : %s\n", b->namaBuah);
 }
 ```
+
+## # Self Referential Structures
+Self Referential Structures adalah struktur yang memiliki setidaknya satu anggota pointer yang menunjuk ke struktur jenisnya sendiri.Jenis struct ini banyak digunakan pada struktur data dinamis seperti tree, linked list, dll. Cobalah kode dibawah ini lalu jalankan program tersebut dan lihat apa yang terjadi.
+
+```C
+#include <stdio.h>
+
+struct LinkedList {
+	int data1;
+	char data2;
+	struct LinkedList* link;
+};
+
+int main()
+{
+	struct LinkedList l1, l2
+
+	l1.link = NULL;
+	l1.data1 = 10;
+    l1.data2 = 20;
+
+	l2.link = NULL;
+	l2.data1 = 30;
+	l2.data2 = 40;
+
+	// Linking L1 dan L2
+	l1.link = &l2;
+
+	// Mengkakses data member l2 menggunakan l1
+	printf("%d", l1.link->data1);
+	printf("\n%d", l1.link->data2);
+	return 0;
+}
+```
+Pada kode diatas, penggunaan Self referential structure terlihat dari anggota struct LinkedList memiliki pointer ke jenisnya sendiri. Untuk mempelajari materi ini, akan dibahas lebih dalam pada pertemuan `Linked-List`.
+ 
