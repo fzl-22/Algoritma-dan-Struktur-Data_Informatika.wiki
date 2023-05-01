@@ -1,9 +1,10 @@
 # Abstract Data Type & Struct
 
 ## # Pengertian Struct (Structure)
-Sebelumnya, kita telah mempelajari bahwa array memungkinkan kita untuk menyimpan beberapa nilai yang memiliki tipe data yang serupa di satu variable, sedangkan struct adalah kumpulan dari beberapa variabel dengan beragam tipe data yang dibungkus dalam satu variabel. Dengan kata lain, struct merepresentasiskan sebuah record.
+Sebelumnya, kita telah mempelajari bahwa array memungkinkan kita untuk menyimpan beberapa nilai yang memiliki tipe data yang serupa di satu variable, sedangkan struct adalah kumpulan dari beberapa variabel dengan beragam tipe data yang dibungkus dalam satu variabel. Dengan kata lain, `struct ` merepresentasiskan sebuah record.
+
 Mengapa dan kapan kita membutuhkan sebuah struct?
-Bayangkan ketika kita membuat list buku yang ada di perpustakaan, attribute yang digunakan adalah id_buku, judul, pengarang, dan tahun. Apabila tanpa menggunakan struct maka kita akan membuat seperti ini:
+Bayangkan ketika kita membuat list buku yang ada di perpustakaan, attribute yang digunakan adalah id_buku, judul dan tahun. Apabila tanpa menggunakan struct maka kita akan membuat seperti ini:
 
 ```C
 int id_buku1 = 1;
@@ -19,7 +20,7 @@ char judul3[] = "5 CM";
 int tahun3 = 2010;
 ```
 
-Sangat boros variable bukan? Namun, dengan menggunakan struct kita dapat lebih mudah dalam membuat “template” buku dan digunakan untuk buku yang berbeda.
+Sangat boros variable bukan? Namun, dengan menggunakan `struct` kita dapat lebih mudah dalam membuat “template” buku dan digunakan untuk buku yang berbeda.
 
 ## # Membuat struct
 Sebelum kita dapat membuat variabel struktur, kita perlu menentukan tipe datanya. Untuk mendefinisikan struct, kita harus menggunakan kata kunci struct diawal kemudian diikuti dengan nama struct dan isinya. Berikut ini adalah format struct:
@@ -228,7 +229,7 @@ void tampil (struct Buku b){
 ```
 
 ## # Pointer dalam Struct
-Kita dapat mendefinisikan pointer ke struct dengan cara yang sama seperti saat kita mendefinisikan pointer ke variabel lainnya. Untuk menemukan alamat variabel struct, tempatkan `'&'` operator sebelum nama struktur. Untuk mengakses anggota struktur menggunakan penunjuk ke struktur tersebut, menggunakan operator `'→'`
+Kita dapat mendefinisikan pointer ke struct dengan cara yang sama seperti saat kita mendefinisikan pointer ke variabel lainnya. Untuk menemukan alamat variabel struct, tempatkan `&` operator sebelum nama struktur. Untuk mengakses anggota struktur menggunakan penunjuk ke struktur tersebut, menggunakan operator `→`
 Cobalah kode dibawah ini lalu jalankan program tersebut dan lihat apa yang terjadi.
 ```C
 #include <stdio.h>
