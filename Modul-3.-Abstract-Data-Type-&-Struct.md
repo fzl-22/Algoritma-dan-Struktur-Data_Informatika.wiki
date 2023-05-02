@@ -323,4 +323,6 @@ int main()
 }
 ```
 Pada kode diatas, penggunaan Self referential structure terlihat dari anggota struct LinkedList memiliki pointer ke jenisnya sendiri. Untuk mempelajari materi ini, akan dibahas lebih dalam pada pertemuan `Linked-List`.
+
+[Link Latihan Soal](https://www.hackerrank.com/challenges/small-triangles-large-triangles/problem?isFullScreen=true)
  
