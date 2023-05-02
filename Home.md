@@ -4,3 +4,4 @@ Welcome to the Algoritma-dan-Struktur-Data_Informatika wiki!
 - [Modul 0. Pendahuluan](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-0.-Pendahuluan) 
 - [Modul 1. Array](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-1.-Array)
 - [Modul 2. Pointer dan Fungsi](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-2.-Fungsi-dan-Pointer)
+- [Modul 3. ADT dan Struct](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-3.-Abstract-Data-Type-&-Struct)
