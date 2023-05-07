@@ -8,8 +8,9 @@ Di dalam bahasa C, stack dapat diimplementasikan menggunakan array atau linked l
 
 Implementasi stack dalam bahasa C melibatkan definisi struct yang merepresentasikan stack, dan penulisan fungsi-fungsi yang melakukan operasi push, pop, peek, dan operasi stack lainnya pada struct tersebut. 
 
-# Praktikum
+# Praktikum Stack dengan Array
 
+## 1. Membuat Stack dengan Struct 
 ```C
 
 // Stack implementation module in C
@@ -17,25 +18,28 @@ Implementasi stack dalam bahasa C melibatkan definisi struct yang merepresentasi
 #include <stdio.h>
 #include <stdlib.h>
 
-#define MAX_STACK_SIZE 100
+#define MAX_STACK_SIZE 5
 
-// Define the stack struct
+// Mendefinisikan Stack dengan Struct
 typedef struct Stack {
     int data[MAX_STACK_SIZE];
     int top;
 } Stack;
+```
+## 2. Menginsisialisasi Stack Kosong
 
-// Initialize the stack
-void initialize(Stack *stack) {
+```C
+// membuat stack kosong
+void createEmptyStack(Stack *stack) {
     stack->top = -1;
 }
 
-// Check if the stack is empty
+// Menegecek apakah Stack Kosong atau Tidak
 int isEmpty(Stack *stack) {
     return stack->top == -1;
 }
 
-// Check if the stack is full
+// Mengecek apakah stack penh atau tidak
 int isFull(Stack *stack) {
     return stack->top == MAX_STACK_SIZE - 1;
 }
@@ -86,7 +90,7 @@ void printStack(Stack *stack) {
 // Main function for testing the stack
 int main() {
     Stack stack;
-    initialize(&stack);
+    createEmptyStack(&stack);
     push(&stack, 1);
     push(&stack, 2);
     push(&stack, 3);
