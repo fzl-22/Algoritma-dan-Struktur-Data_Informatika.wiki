@@ -57,33 +57,32 @@ int peek(Stack *stack) {
 ## 4. Operasi dalam Stack (Push & Pop)
 ```C
 // Memasukkan Elemen ke dalam Stack
-void push(int value) {
-    if (top >= MAX_SIZE - 1) {
-        printf("Error: Stack penuh!\n");
-    } else {
-        top++;
-        stack[top] = value;
-        printf("Nilai %d telah ditambahkan ke dalam stack.\n", value);
+void push(Stack *stack, int value) {
+    if (isFull(stack)) {
+        printf("Stack Penuh\n");
+        return;
     }
+    stack->top++;
+    stack->data[stack->top] = value;
 }
 
 // Menarik / Menghapus elemen paling atas (top)
-void pop() {
-    if (top < 0) {
-        printf("Error: Stack kosong!\n");
-    } else {
-        int value = stack[top];
-        top--;
-        printf("Nilai %d telah dihapus dari stack.\n", value);
+int pop(Stack *stack) {
+    if (isEmpty(stack)) {
+        printf("Stack Kosong\n");
+        return -1;
     }
+    int value = stack->data[stack->top];
+    stack->top--;
+    return value;
 }
 ```
 ## 5. Membuat Fungsi Print Stack
 ```C
-// Print the elements of the stack
+// Menampilkan Elemen dalam Stack
 void printStack(Stack *stack) {
     if (isEmpty(stack)) {
-        printf("Stack is empty\n");
+        printf("Stack Kosong\n");
         return;
     }
     printf("Stack: ");
