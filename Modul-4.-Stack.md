@@ -12,9 +12,6 @@ Implementasi stack dalam bahasa C melibatkan definisi struct yang merepresentasi
 
 ## 1. Membuat Stack dengan Struct 
 ```C
-
-// Stack implementation module in C
-
 #include <stdio.h>
 #include <stdlib.h>
 
