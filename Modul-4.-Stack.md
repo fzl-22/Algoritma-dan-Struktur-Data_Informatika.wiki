@@ -127,7 +127,10 @@ int main() {
 ```
 # Latihan 
 > Note : Kerjakan di saat praktikum
+
 Buatlah sebuah stack untuk membalikan karakter dalam String. 
 Contoh : 
-> Input	        : hallo
-> Output	: ollah
+```
+Input	: hallo
+Output	: ollah
+```
