@@ -79,39 +79,44 @@ int pop(Stack *stack) {
 // Menampilkan Elemen dalam Stack
 void printStack(Stack *stack) {
     if (isEmpty(stack)) {
-        printf("Stack Kosong\n");
+        printf("\nStack Kosong");
         return;
     }
-    printf("Stack: ");
+    printf("\nStack: ");
     for (int i = stack->top; i >= 0; i--) {
         printf("%d ", stack->data[i]);
     }
-    printf("\n");
 }
 ```
 ## 6. Membuat Fungsi Main
 ```C
 // Main function for testing the stack
 int main() {
+   Stack varStack;
+    createEmptyStack(&varStack);
     int choice, value;
-   while (1) {
-        display();
+    while (1) {
+        printStack(&varStack);
         printf("\nMenu Stack\n");
         printf("1. Push\n");
         printf("2. Pop\n");
-        printf("3. Keluar\n");
+        printf("3. Peek\n");
+        printf("4. Keluar\n");
         printf("Pilihan anda: ");
         scanf("%d", &choice);
         switch(choice) {
             case 1:
                 printf("Masukkan nilai yang akan ditambahkan: ");
                 scanf("%d", &value);
-                push(value);
+                push(&varStack,value);
                 break;
             case 2:
-                pop();
+                printf("Elemen yang dihapus adalah %d\n", pop(&varStack));
                 break;
             case 3:
+                printf("Elemen Top adalah %d\n", peek(&varStack));
+                break;
+            case 4:
                 printf("Terima kasih!\n");
                 return 0;
             default:
