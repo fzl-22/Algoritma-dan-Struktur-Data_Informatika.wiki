@@ -57,24 +57,25 @@ int peek(Stack *stack) {
 ## 4. Operasi dalam Stack (Push & Pop)
 ```C
 // Memasukkan Elemen ke dalam Stack
-void push(Stack *stack, int value) {
-    if (isFull(stack)) {
-        printf("Stack is full\n");
-        return;
+void push(int value) {
+    if (top >= MAX_SIZE - 1) {
+        printf("Error: Stack penuh!\n");
+    } else {
+        top++;
+        stack[top] = value;
+        printf("Nilai %d telah ditambahkan ke dalam stack.\n", value);
     }
-    stack->top++;
-    stack->datatack->top] = value;
 }
 
 // Menarik / Menghapus elemen paling atas (top)
-int pop(Stack *stack) {
-    if (isEmpty(stack)) {
-        printf("Stack is empty\n");
-        return -1;
+void pop() {
+    if (top < 0) {
+        printf("Error: Stack kosong!\n");
+    } else {
+        int value = stack[top];
+        top--;
+        printf("Nilai %d telah dihapus dari stack.\n", value);
     }
-    int value = stack->data[stack->top];
-    stack->top--;
-    return value;
 }
 ```
 ## 5. Membuat Fungsi Print Stack
@@ -96,15 +97,30 @@ void printStack(Stack *stack) {
 ```C
 // Main function for testing the stack
 int main() {
-    Stack stack;
-    createEmptyStack(&stack);
-    push(&stack, 1);
-    push(&stack, 2);
-    push(&stack, 3);
-    printStack(&stack);
-    printf("Top element: %d\n", peek(&stack));
-    printf("Popped element: %d\n", pop(&stack));
-    printStack(&stack);
-    return 0;
+    int choice, value;
+   while (1) {
+        display();
+        printf("\nMenu Stack\n");
+        printf("1. Push\n");
+        printf("2. Pop\n");
+        printf("3. Keluar\n");
+        printf("Pilihan anda: ");
+        scanf("%d", &choice);
+        switch(choice) {
+            case 1:
+                printf("Masukkan nilai yang akan ditambahkan: ");
+                scanf("%d", &value);
+                push(value);
+                break;
+            case 2:
+                pop();
+                break;
+            case 3:
+                printf("Terima kasih!\n");
+                return 0;
+            default:
+                printf("Error: Pilihan tidak valid!\n");
+        }
+    }
 }
 ```
