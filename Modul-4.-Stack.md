@@ -134,3 +134,5 @@ Contoh :
 Input	: hallo
 Output	: ollah
 ```
+
+Kumpulkan [di sini](https://docs.google.com/forms/d/e/1FAIpQLSfjmXy0yepypoVTZ2PNVUwEVId-_5RaybP4czK5TWvCT_V1GA/viewform?usp=sf_link).
