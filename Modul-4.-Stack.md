@@ -13,6 +13,8 @@ Implementasi stack dalam bahasa C melibatkan definisi struct yang merepresentasi
 
 # Praktikum Stack dengan Array
 
+Apabila Modul bermasalah bisa akses [di sini](https://intip.in/modulStack)
+
 ## 1. Membuat Stack dengan Struct 
 ![](https://i.ibb.co/0FVdYkh/image.png)
 
