@@ -13,6 +13,8 @@ Dalam modul ini, ADT Queue akan diimplementasikan pada struktur data Array Stati
 
 ![Queue](https://media.geeksforgeeks.org/wp-content/cdn-uploads/20221213113312/Queue-Data-Structures.png)
 
+Sumber Gambar: Geeks for Geeks
+
 Penerapan queue biasa digunakan dalam BFS (Breadth-First-Search) graph transversal.
 
 ## Operasi Dasar
