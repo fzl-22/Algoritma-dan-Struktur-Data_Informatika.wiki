@@ -11,7 +11,7 @@ Queue merupakan struktur data linear yang menggunakan prinsip  **First In First 
 
 Dalam modul ini, ADT Queue akan diimplementasikan pada struktur data Array Statis. Implementasi pada struktur data lainnya, seperti Linked List akan berbeda secara teknis tetapi secara umum idenya tetap sama.
 
-![](img/m1-2.png)
+![https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.geeksforgeeks.org%2Fqueue-data-structure%2F&psig=AOvVaw0oEFVYH9_c8xVzYDrbLCXs&ust=1684221181050000&source=images&cd=vfe&ved=0CBEQjRxqFwoTCKjJ-Pvi9v4CFQAAAAAdAAAAABAE]
 
 Penerapan queue biasa digunakan dalam BFS (Breadth-First-Search) graph transversal.
 
