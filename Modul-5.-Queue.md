@@ -31,7 +31,7 @@ Penerapan queue biasa digunakan dalam BFS (Breadth-First-Search) graph transvers
 
 Queue biasa digunakan pada BFS (Breafth First Search) graph transersal yang nantinya akan dijelaskan pada modul selanjutnya. Contoh problem lain yang dapat diselesaikan dengan queue adalah melakukan generate binary number dari 1 hingga n. 
 
-## Implementasi ADT: `Queue` (Linked List Based)
+## Implementasi ADT: `Queue` (Static Array-Based)
 
 Implementasi queue dapat dilakukan dengan menggunakan **Singly Linked List** dengan menggunakan pointer **`rear`** untuk menunjukkan index paling belakang antrian dan **`front`** untuk menunjukkan index terdepan pada antrian.
 
