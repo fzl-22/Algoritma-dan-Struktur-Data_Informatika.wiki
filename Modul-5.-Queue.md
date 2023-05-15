@@ -25,7 +25,7 @@ Penerapan queue biasa digunakan dalam BFS (Breadth-First-Search) graph transvers
 - **dequeue** – operasi untuk menghapus data terdepan pada antrian.
 - **front** – untuk mendapatkan data terdepan pada antrian.
 
-**Kompleksitas waktu** semua operasi dilakukan secara konstan O(1).
+**Kompleksitas waktu** semua operasi dilakukan secara konstan O(1), kecuali operasi dequeue yang memiliki kompleksitas waktu linear O(N).
 
 ## Aplikasi Queue
 
@@ -33,7 +33,7 @@ Queue biasa digunakan pada BFS (Breafth First Search) graph transersal yang nant
 
 ## Implementasi ADT: `Queue` (Static Array-Based)
 
-Implementasi queue dapat dilakukan dengan menggunakan **Singly Linked List** dengan menggunakan pointer **`rear`** untuk menunjukkan index paling belakang antrian dan **`front`** untuk menunjukkan index terdepan pada antrian.
+Dalam modul ini, Queue diimplementasikan dengan menggunakan struct dan array, sehingga konsekuensinya adalah queue yang dibuat tidak fleksibel. Hal ini disebabkan karena tidak adanya alokasi memori secara dinamis. Untuk implementasi menggunakan Linked List, akan ada pada modul di kemudian hari.
 
 - ### Struktur Queue
 
