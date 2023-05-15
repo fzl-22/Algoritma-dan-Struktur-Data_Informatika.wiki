@@ -2,23 +2,25 @@
 
 ## Terminologi
 
-- **front** – merupakan node yang paling depan pada queue.
-- **rear** – merupakan node yang paling belakang pada queue.
+- **front** – merupakan data yang paling depan pada queue.
+- **rear** – merupakan data yang paling belakang pada queue.
 
 ## Definisi
 
 Queue merupakan struktur data linear yang menggunakan prinsip  **First In First Out** (FIFO). Dengan prinsip FIFO, elemen pertama yang dimasukkan akan menjadi elemen pertama yang akan dikeluarkan. Setiap elemen pada queue selalu ditambahkan di akhir dan dikeluarkan di depan. Contoh penerapannya adalah barisan orang yang menunggu bus. Orang pertama yang pada antrian menjadi yang pertama yang dapat menaiki bus.
 
+Dalam modul ini, ADT Queue akan diimplementasikan pada struktur data Array Statis. Implementasi pada struktur data lainnya, seperti Linked List akan berbeda secara teknis tetapi secara umum idenya tetap sama.
+
 ![](img/m1-2.png)
 
-Penerapan queue biasa digunakan dalam BFS(Breadth-First-Search) graph transversal.
+Penerapan queue biasa digunakan dalam BFS (Breadth-First-Search) graph transversal.
 
 ## Operasi Dasar
 
 - **isEmpty** – untuk memeriksa apakah queue kosong atau tidak.
 - **size** – untuk mendapatkan data size pada queue.
-- **push/enqueue** – operasi untuk menambahkan data pada antrian dari belakang.
-- **pop/dequeue** – operasi untuk menghapus data terdepan pada antrian.
+- **enqueue** – operasi untuk menambahkan data pada antrian dari belakang.
+- **dequeue** – operasi untuk menghapus data terdepan pada antrian.
 - **front** – untuk mendapatkan data terdepan pada antrian.
 
 **Kompleksitas waktu** semua operasi dilakukan secara konstan O(1).
@@ -29,102 +31,217 @@ Queue biasa digunakan pada BFS (Breafth First Search) graph transersal yang nant
 
 ## Implementasi ADT: `Queue` (Linked List Based)
 
-[**Link Implementasi Lengkap `Queue` dapat dilihat di sini**](https://github.com/AlproITS/StrukturData/)
-
 Implementasi queue dapat dilakukan dengan menggunakan **Singly Linked List** dengan menggunakan pointer **`rear`** untuk menunjukkan index paling belakang antrian dan **`front`** untuk menunjukkan index terdepan pada antrian.
-
-- ### Representasi Node
-
-    Queue direpresentasikan oleh node bernama **`QueueNode`** yang menyimpan data `int` dan referensi untuk node selanjutnya.
-
-    ```c
-    typedef struct queueNode_t {
-        int data;
-        struct queueNode_t *next;
-    } QueueNode;
-    ```
 
 - ### Struktur Queue
 
-    Queue memiliki dua pointer referensi pada strukturnya yaitu **`rear`** dan **`front`**.
+Queue direpresentasikan oleh struktur yang menyimpan array bertipe data `int` serta `front` dan `rear` yang merepresentasikan indeks paling depan dan paling belakang dari data.
 
-    ```c
-    typedef struct queue_t {
-        QueueNode   *_front, 
-                    *_rear;
-        unsigned _size;
-    } Queue;
-    ```
+```C
+#define MAX 10
+
+typedef struct {
+    int data[MAX];
+    int front;
+    int rear;
+} Queue;
+```
+
+- ### Initialisasi Queue
+
+Queue diinisialisasikan dengan cara memberi nilai index `front` dan `rear` dengan nilai -1 yang menandakan bahwa Queue tersebut kosong.
+
+```C
+void init(Queue *queue){
+    queue->front = -1;
+    queue->rear = -1;
+}
+```
 
 - ### isEmpty
 
-    Untuk memeriksa apakah queue kosong, cukup dengan memeriksa apakah `front` dan `rear` queue tersebut bernilai `NULL` atau tidak.
+Untuk memeriksa apakah Queue kosong, periksa apakah nilai dari index `front` dan `rear` berinilai -1 atau tidak. Sedangkan, untuk memeriksa apakah Queue penuh, cukup periksa nilai dari rear apakah sama dengan ukuran array data atau tidak.
 
-    ```c
-    bool queue_isEmpty(Queue *queue) {
-        return (queue->_front == NULL && queue->_rear == NULL);
-    }
-    ```
+```C
+bool isEmpty(Queue *queue){
+    return queue->front == -1 && queue->rear == -1;
+}
 
-- ### push/enqueue
+bool isFull(Queue *queue){
+    return queue->rear == MAX - 1;
+}
+```
 
-    Untuk melakukan push, langkah-langkahnya adalah sebagai berikut.
+- ### enqueue
 
-    + Buat node baru.
-    + Jika queue kosong, jadikan node baru sebagai front dan rear.
-    + Jika tidak kosong, maka next dari rear adalah node baru, jadikan node baru sebagai rear.
+Enqueue adalah operasi pada Queue untuk menambahkan data baru di belakan antrean. Untuk melakukan Queue, langkah-langkahnya adalah sebagai berikut.
 
-    ```c
-    void queue_push(Queue *queue, int value)
-    {
-        QueueNode *newNode = (QueueNode*) malloc(sizeof(QueueNode));
-        if (newNode) {
-            queue->_size++;
-            newNode->data = value;
-            newNode->next = NULL;
-            
-            if (queue_isEmpty(queue))                 
-                queue->_front = queue->_rear = newNode;
-            else {
-                queue->_rear->next = newNode;
-                queue->_rear = newNode;
-            }
++ Periksa apakah Queue penuh atau tidak. Jika Queue tidak penuh, Proses enqueue dapat dilakukan. Sedangkan apabila Queue penuh, keluar dari prosedur karena data baru tidak bisa ditambahkan pada antrean yang sudah penuh (untuk kasus implementasi pada array statis).
++ Periksa apakah Queue kosong atau tidak. Jika kosong, tambahkan nilai index `front` dan  `rear` dengan 1, kemudian isikan data baru pada index `rear`. 
++ Jika tidak kosong, tambahkan index `rear` dengan 1, kemudian isikan data baru pada index `rear` tersebut.
+
+```C
+void enqueue(Queue *queue, int newValue){
+    if(!isFull(queue)){
+        if(isEmpty(queue)){
+            queue->front++;
+            queue->data[++queue->rear] = newValue;
+            return;
         }
+        queue->data[++queue->rear] = newValue;
+        return;
     }
-    ```
+    printf("Queue penuh!\n");
+}
 
-- ### pop/dequeue
+```
 
-    Untuk melakukan pop, dilakukan langkah langkah berikut.
+- ### dequeue
 
-    + Tampung front pada variabel temp (temporary).
-    + Mengganti front dengan referensi next dari front.
-    + Menghapus node temp.
-    + Jika front kosong, maka rear juga kosong.
+Dequeue merupakan operasi pada Queue untuk menghapus data paling depan pada antrean. Untuk melakukan dequeue, langkah-langkahnya adalah sebagai berikut:
 
-    ```c
-    void queue_pop(Queue *queue)
-    {
-        if (!queue_isEmpty(queue)) {
-            QueueNode *temp = queue->_front;
-            queue->_front = queue->_front->next;
-            free(temp);
-            
-            if (queue->_front == NULL)
-                queue->_rear = NULL;
-            queue->_size--;
++ Periksa  apakah Queue kosong atau tidak. Jika Queue tidak kosong, maka proses dequeue dapat dilanjutkan. Apabila kosong, keluar dari prosedur  karena tidak ada data yang bisa dihapus dari Queue yang sudah kosong.
++ Terdapat pengecualian, yaitu jika hanya ada 1 data dalam array (ditandai dengan nilai `front` dan `queue` sama-sama bernilai 0). Maka buat Queue menjadi dalam kondisi kosong dengan cara membuat index `front` dan `rear` bernilai -1.
++ Apabila tidak masuk dalam pengecualian (data lebih dari 1), lakukan penghapusan pada data paling depan dengan cara menumpuk data tersebut dengan data di belakangnya.
++ Setelah proses penghapusan, akan ada duplikasi data di akhir array, sehingga mundurkan nilai index `rear` sebanyak 1 kali.
+
+```C
+void dequeue(Queue *queue){
+    if(!isEmpty(queue)){
+        if(queue->front == 0 && queue->rear == 0){
+            queue->front--;
+            queue->rear--;
+            return;
         }
+        for(int i = queue->front + 1; i < queue->rear + 1; i++){
+            queue->data[i - 1] = queue->data[i];
+        }
+        queue->rear--;
+        return;
     }
-    ```
+    printf("Queue kosong!\n");
+}
+```
 
 - ### front
 
-    ```c
-    int queue_front(Queue *queue)
-    {
-        if (!queue_isEmpty(queue)) {
-            return (queue->_front->data);
+Untuk melihat data Queue paling depan, periksa dulu apakah array kosong atau tidak. Apabila tidak kosong, nilai data pada front adalah nilai pada index ke-0 pada array. Apabila kosong, kembalikan nilai -1.
+
+```C
+int front(Queue *queue){
+    return !isEmpty(queue) ? queue->data[queue->front] : -1;
+}
+```
+
+## Implementasi Lengkap Queue
+
+```C
+#include<stdio.h>
+#include<stdlib.h>
+#include<stdbool.h>
+
+#define MAX 10
+
+typedef struct {
+    int data[MAX];
+    int front;
+    int rear;
+} Queue;
+
+void init(Queue *queue){
+    queue->front = -1;
+    queue->rear = -1;
+}
+
+bool isEmpty(Queue *queue){
+    return queue->front == -1 && queue->rear == -1;
+}
+
+bool isFull(Queue *queue){
+    return queue->rear == MAX - 1;
+}
+
+int size(Queue *queue){
+    return queue->rear + 1;
+}
+
+int front(Queue *queue){
+    return !isEmpty(queue) ? queue->data[queue->front] : -1;
+}
+
+void enqueue(Queue *queue, int newValue){
+    if(!isFull(queue)){
+        if(isEmpty(queue)){
+            queue->front++;
+            queue->data[++queue->rear] = newValue;
+            return;
         }
-        return 0;
+        queue->data[++queue->rear] = newValue;
+        return;
     }
-    ```
+    printf("Queue penuh!\n");
+}
+
+void dequeue(Queue *queue){
+    if(!isEmpty(queue)){
+        if(queue->front == 0 && queue->rear == 0){
+            queue->front--;
+            queue->rear--;
+            return;
+        }
+        for(int i = queue->front + 1; i < queue->rear + 1; i++){
+            queue->data[i - 1] = queue->data[i];
+        }
+        queue->rear--;
+        return;
+    }
+    printf("Queue kosong!\n");
+}
+
+void printQueue(Queue *queue){
+    if(!isEmpty(queue)){
+        for(int i = queue->front; i < queue->rear + 1; i++){
+            printf("%d ", queue->data[i]);
+        }
+        return;
+    }
+    printf("Queue kosong!");
+}
+
+int main(){
+    Queue queue;
+    init(&queue);
+
+    int option;
+    
+    while(1){
+        printf("---------------------------------------------------------------\n");
+        printf("Queue: ");
+        printQueue(&queue);
+        printf("\t|\tFront: %d", front(&queue));
+        printf("\t|\tSize: %d\n", size(&queue));
+        printf("---------------------------------------------------------------\n");
+        printf("1. Enqueue\n");
+        printf("2. Dequeue\n");
+        printf("3. Exit\n");
+        printf("---------------------------------------------------------------\n");
+        printf("Masukkan pilihan: ");
+        scanf("%d", &option);
+        if(option == 1){
+            int value;
+            printf("Masukkan nilai baru: ");
+            scanf("%d", &value);
+            enqueue(&queue, value);
+        }else if(option == 2){
+            dequeue(&queue);
+        }else if(option == 3){
+            break;
+        }
+        else{
+            printf("Opsi tidak valid!\n");
+        }
+        system("clear"); // gunakan system("cls") pada sistem operasi Windows
+    }
+    return 0;
+}
+```
