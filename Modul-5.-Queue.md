@@ -248,7 +248,7 @@ int main(){
 }
 ```
 
-# Soal Latihan (Mudah)
+# Soal Latihan 
 
 Link Pengumpulan: [[https://docs.google.com/forms/d/e/1FAIpQLSc8klsj2wF24QfQ8edd-VOVT8JHbc1pcKl8VsFM1S7zUEb1SA/viewform?usp=sf_link]]
 
@@ -269,4 +269,5 @@ ditangani dokter spesialis
 ditangani dokter umum
 ditangani dokter umum
 ditangani dokter spesialis
+ditangani dokter umum
 ```
