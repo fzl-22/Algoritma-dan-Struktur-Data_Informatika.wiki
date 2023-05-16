@@ -249,7 +249,7 @@ int main(){
 ```
 
 # Soal Latihan (Mudah)
-Terdapat antrian pasien di rumah sakit dengan tingkat keparahan bervariasi. Tingkat keparahan 1 – 10 pasiden dengan tingkat keprahan < 5 akan dihandle oleh dokter umum jika >= 5 maka kan dihandle oleh dokter spesialis.
+Terdapat antrian pasien di rumah sakit dengan tingkat keparahan bervariasi. Tingkat keparahan 1 – 10 pasiden dengan tingkat keprahan <= 5 akan dihandle oleh dokter umum jika > 5 maka kan dihandle oleh dokter spesialis.
 
 Input Sample 1
 ```C
