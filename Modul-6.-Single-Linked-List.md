@@ -3,8 +3,8 @@
 ## # Pengertian Linked List
 Linked List adalah salah satu bentuk struktur data, berisi kumpulan data (node) yang tersusun secara sekuensial, saling sambung menyambung, dinamis dan terbatas. Data yang disimpan dalam bentuk list bisa berupa data tunggal maupun data majemuk. Data tunggal adalah data yang terdiri dari satu variabel. Sedangkan data majemuk adalah data yang terdiri dari berbagai tipe data, misalnya data mahasiswa, terdiri dari variabel nama yang bertipe data string, NIM bertipe integer dan sebagainya. Linked List dalam C terdiri dari simpul seperti struktur, yang selanjutnya dapat dibagi menjadi 2 bagian dalam kasus Single Linked List. Kedua bagian ini adalah-:
 Node – untuk menyimpan data.
-Pointer – untuk menyimpan alamat node berikutnya.
-![](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/assets/95136052/940cc10b-edf3-4ff2-af84-b37bd05fd3b1)
+Pointer – untuk menyimpan alamat node berikutnya.<br>
+![](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/assets/95136052/940cc10b-edf3-4ff2-af84-b37bd05fd3b1)<br>
 Setiap node akan berbentuk struct dan memiliki satu buah field bertipe struct yang sama, yang berfungsi sebagai pointer. Node pertama disebut Head/First. Jika linked list kosong, maka nilai dari head menunjuk ke NULL.
 Secara umum operasi yang sering digunakan pada linked list, yaitu : 
 1. Pembuatan dan inisialisasi list (Create List). 
@@ -18,7 +18,7 @@ Secara umum operasi yang sering digunakan pada linked list, yaitu :
 * Dapat digunakan untuk mengimplementasikan tabel hash, setiap keranjang tabel hash dapat menjadi linked list..
 * Dapat digunakan untuk mengimplementasikan grafik (representasi Adjacency List dari grafik)
 
-**Contoh Single Linked List**
+**Contoh Single Linked List**<br>
 ![](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/assets/95136052/28f6b891-75a3-4189-ae0a-9ef96e165ac6)
 
 ## # Operasi pada Single Linked List
