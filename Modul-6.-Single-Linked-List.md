@@ -304,10 +304,10 @@ int main()
 ```
 
 ## # Soal Latihan
-Tampilkan nilai elemen terbesar dari suatu list<br>
-Contoh:<br>
-3 - 5 - 7 - 2 - 1<br>
-Output:<br>
-Nilai terbesar dari elemen list diatas adalah 7
+Buatlah program menggunakan linked-list untuk menyimpan daftar kontak telepon. Setiap simpul dalam linked-list berisi informasi kontak seperti nama dan nomor telepon. Program tersebut harus dapat menambahkan kontak baru, mencari kontak berdasarkan nama, dan mencetak seluruh daftar kontak.
+Output:
+![k1](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/assets/95136052/64787964-eab9-4447-860d-86dbaa9625ad) <br>
+![k2](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/assets/95136052/b6becfbd-e2cf-48ba-aaf3-8538100b69c0) <br>
+![k3](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/assets/95136052/fbaff8a7-d0db-497c-abcd-4205cbb9af18) <br>
 
 Kuis: https://forms.gle/wY7pfyXV3gszT2UY7
