@@ -6,3 +6,4 @@
 - [Modul 3. ADT dan Struct](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-3.-Abstract-Data-Type-&-Struct)
 - [Modul 4. Stack](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-4.-Stack)
 - [Modul 5. Queue](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-5.-Queue)
+- [Modul 6. Single Linked List](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-6.-Single-Linked-List)
