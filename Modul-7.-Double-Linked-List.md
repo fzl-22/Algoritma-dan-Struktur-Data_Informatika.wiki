@@ -6,10 +6,10 @@ Double linked list adalah linked list yang masing-masing elemennya memiliki 2 su
 ## # Komponen dalam Double Linked List:
 ![1](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/assets/95136052/45b67469-c241-42f2-868f-e245f3a64b6e)
 
-First : Pointer pada list yang menunjukan pada elemen pertama list.
-Last : Pointer pada list yang menunjuk pada elemen terakhir list.
-Next : Pointer pada elemen sebagai suksesor yang menunjuk pada elemen didepannya.
-Prev : Pointer pada elemen sebagai suksesor yang menunjukan pada elemen dibelakangnya.
+* First : Pointer pada list yang menunjukan pada elemen pertama list.
+* Last : Pointer pada list yang menunjuk pada elemen terakhir list.
+* Next : Pointer pada elemen sebagai suksesor yang menunjuk pada elemen didepannya.
+* Prev : Pointer pada elemen sebagai suksesor yang menunjukan pada elemen dibelakangnya.
 
 ## # Keuntungan dari Double Linked List dibandingkan dengan singly linked list:
 Double Linked List dapat di-traverse (dilalui) baik secara maju (forward) maupun mundur (backward).
