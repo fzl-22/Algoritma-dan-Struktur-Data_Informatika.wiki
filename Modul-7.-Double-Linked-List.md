@@ -12,19 +12,19 @@ Double linked list adalah linked list yang masing-masing elemennya memiliki 2 su
 * Prev : Pointer pada elemen sebagai suksesor yang menunjukan pada elemen dibelakangnya.
 
 ## # Keuntungan dari Double Linked List dibandingkan dengan singly linked list:
-Double Linked List dapat di-traverse (dilalui) baik secara maju (forward) maupun mundur (backward).
-Operasi penghapusan (delete) pada Double Linked List lebih efisien jika diberikan sebuah pointer ke node yang akan dihapus.
-Kita dapat dengan cepat menyisipkan (insert) sebuah node baru sebelum node yang diberikan.
-Pada single linked list, untuk menghapus sebuah node, diperlukan pointer ke node sebelumnya. Untuk mendapatkan node sebelumnya ini, kadang-kadang list harus dilalui. Pada Doubly Linked List, kita dapat mendapatkan node sebelumnya menggunakan pointer previous.
+* Double Linked List dapat di-traverse (dilalui) baik secara maju (forward) maupun mundur (backward).
+* Operasi penghapusan (delete) pada Double Linked List lebih efisien jika diberikan sebuah pointer ke node yang akan dihapus.
+* Kita dapat dengan cepat menyisipkan (insert) sebuah node baru sebelum node yang diberikan.
+* Pada single linked list, untuk menghapus sebuah node, diperlukan pointer ke node sebelumnya. Untuk mendapatkan node sebelumnya ini, kadang-kadang list harus dilalui. Pada Doubly Linked List, kita dapat mendapatkan node sebelumnya menggunakan pointer previous.
 
 ## # Kekurangan dari Double Linked List dibandingkan dengan singly linked list adalah:
-Setiap node pada Double Linked List membutuhkan ruang ekstra untuk menyimpan pointer previous.
-Semua operasi pada Double Linked List membutuhkan pointer previous tambahan yang harus dipelihara. Sebagai contoh, pada operasi penyisipan (insertion), kita perlu memodifikasi pointer previous bersama dengan pointer next. Sebagai contoh, pada fungsi-fungsi berikut untuk penyisipan pada posisi yang berbeda, kita membutuhkan 1 atau 2 langkah tambahan untuk mengatur pointer previous.
+* Setiap node pada Double Linked List membutuhkan ruang ekstra untuk menyimpan pointer previous.
+* Semua operasi pada Double Linked List membutuhkan pointer previous tambahan yang harus dipelihara. Sebagai contoh, pada operasi penyisipan (insertion), kita perlu memodifikasi pointer previous bersama dengan pointer next. Sebagai contoh, pada fungsi-fungsi berikut untuk penyisipan pada posisi yang berbeda, kita membutuhkan 1 atau 2 langkah tambahan untuk mengatur pointer previous.
 
 ## # Aplikasi dari Doubly Linked List:
-Fungsi redo dan undo dalam perangkat lunak.
-Navigasi maju dan mundur dalam browser.
-Untuk sistem navigasi di mana navigasi maju dan mundur diperlukan.
+* Fungsi redo dan undo dalam perangkat lunak.
+* Navigasi maju dan mundur dalam browser.
+* Untuk sistem navigasi di mana navigasi maju dan mundur diperlukan.
 
 ## # Operasi pada Double Linked List
 Beberapa operasi yang biasanya ada di dalam sebuah double linked list pada dasarnya sama dengan yang ada di dalam single linked list.
@@ -172,7 +172,7 @@ void deleteLast(){
 ```
 
 ### 7. Delete After
-![Uploading 7.png…]()
+![7](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/assets/95136052/ea701f88-22b5-4846-8841-736a1c03882b)
 
 ```c
 void deleteAfter(){
@@ -281,8 +281,11 @@ int main()
 
 ## # Soal Latihan
 Kerjakan Praktikum diatas lalu tambahkan menu cari data.
+
 Input: 5
+
 Output: Data Ditemukan/Data Tidak Ditemukan
+
 ![8](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/assets/95136052/d4c7494c-487e-4d59-b37f-877e8483c4a4)
 
 Kuis: https://forms.gle/iXGfrkvatHMLBWAY6
