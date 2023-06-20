@@ -22,7 +22,9 @@ Node *createNode()
     scanf("%d", &(newNode->value));
     return newNode;
 }
-
+```
+## Insert Last Node 
+```C
 Node *addNode(Node *node)
 {
     Node *newNode = createNode();
@@ -43,7 +45,9 @@ Node *addNode(Node *node)
     }
     return node;
 }
-
+```
+## Delete First Node
+```C
 Node *DeleteLast(Node *node)
 {
     Node *tail = node;
@@ -56,7 +60,9 @@ Node *DeleteLast(Node *node)
     free(tmp);
     return node;
 }
-
+```
+## Traversal Node
+```C
 void TraversalNode(Node *node)
 {
     if (node == NULL)
@@ -74,7 +80,9 @@ void TraversalNode(Node *node)
         printf("[%d]\n", tail->value);
     }
 }
-
+```
+## Inser First
+```C
 Node *InsertFirst(Node *node)
 {
     Node *newNode = createNode();
@@ -88,7 +96,9 @@ Node *InsertFirst(Node *node)
     newNode->next = node;
     return newNode;
 }
-
+```
+## Delete First
+```C
 Node *DeleteFirst(Node *node)
 {
     Node *tail = node;
@@ -101,7 +111,9 @@ Node *DeleteFirst(Node *node)
     free(node);
     return tail->next;
 }
-
+```
+## Main Function
+```C
 int main()
 {
     Node *head = NULL;
