@@ -46,7 +46,7 @@ Node *addNode(Node *node)
     return node;
 }
 ```
-## Delete First Node
+## Delete Last Node
 ```C
 Node *DeleteLast(Node *node)
 {
