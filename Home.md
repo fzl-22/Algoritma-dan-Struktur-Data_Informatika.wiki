@@ -9,3 +9,4 @@ Welcome to the Algoritma-dan-Struktur-Data_Informatika wiki!
 - [Modul 5. Queue](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-5.-Queue)
 - [Modul 6. Single Linked List](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-6.-Single-Linked-List)
 - [Modul 7. Double Linked-List](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-7.-Double-Linked-List)
+- [Modul 8. Single Linked-List-Circular](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-8-:-Circular-Single-Linked-List)
