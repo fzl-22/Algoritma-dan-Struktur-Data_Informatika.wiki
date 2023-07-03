@@ -6,7 +6,10 @@
 
 ## Materi
 ### Pengertian Rekursif
+![](https://cdn.programiz.com/sites/tutorial2program/files/how-recursion-works-c_0.jpg)
+
 Rekursif adalah suatu proses yang mengandung pemanggilan diri sendiri secara berulang-ulang. Dalam konteks pemrograman, rekursif adalah suatu fungsi yang memanggil dirinya sendiri dalam definisinya.
+
 Contoh:
 ```C
 // Fungsi untuk menghitung faktorial dari n secara rekursif
