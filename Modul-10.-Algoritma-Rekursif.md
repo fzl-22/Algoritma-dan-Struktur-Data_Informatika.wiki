@@ -83,11 +83,17 @@ int faktorial(int n) {
 }
 ```
 Jika kita memanggil fungsi faktorial(5), maka stack akan berisi:
-Stack  	
+
+Stack
+  	
 faktorial(5)  	
+
 faktorial(4)  	
+
 faktorial(3)  	
+
 faktorial(2)  	
+
 faktorial(1)  	
 
 Kedalaman rekursi dari fungsi faktorial adalah $n$, sehingga kompleksitas ruang dari fungsi faktorial adalah $O(n)$.
