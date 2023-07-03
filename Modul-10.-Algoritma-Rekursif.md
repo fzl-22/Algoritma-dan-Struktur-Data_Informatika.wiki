@@ -53,7 +53,7 @@ int fibonacci(int n) {
 }
 ```
 ### Persamaan rekurens untuk fungsi fibonacci adalah:
-![Persamaan Rekurens](https://i.ibb.co/Srshp6r/image.png)
+![Persamaan Rekurens](https://i.ibb.co/hf7Pvgf/image.png)
 Dimana $c_1$, $c_2$, dan $c_3$ adalah konstanta yang merepresentasikan waktu yang dibutuhkan untuk mengevaluasi kondisi, mengembalikan nilai, dan melakukan operasi penjumlahan.
 Untuk menyelesaikan persamaan rekurens ini, kita dapat menggunakan metode substitusi, iterasi, atau karakteristik. Salah satu cara yang mudah adalah dengan menggunakan metode iterasi. Metode iterasi adalah metode yang menggantikan nilai $T(n)$ dengan nilai-nilai sebelumnya sampai diperoleh pola umum.
 Contoh:
