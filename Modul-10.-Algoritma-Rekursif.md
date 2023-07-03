@@ -53,12 +53,7 @@ int fibonacci(int n) {
 }
 ```
 ### Persamaan rekurens untuk fungsi fibonacci adalah:
-$$T(n) = \begin{cases} 
-      c_1 & \text{if } n = 0 \
-      c_2 & \text{if } n = 1 \
-      T(n-1) + T(n-2) + c_3 & \text{if } n > 1 \
-   \end{cases}
-$$
+(Persamaan Rekurens)[https://i.ibb.co/Srshp6r/image.png]
 Dimana $c_1$, $c_2$, dan $c_3$ adalah konstanta yang merepresentasikan waktu yang dibutuhkan untuk mengevaluasi kondisi, mengembalikan nilai, dan melakukan operasi penjumlahan.
 Untuk menyelesaikan persamaan rekurens ini, kita dapat menggunakan metode substitusi, iterasi, atau karakteristik. Salah satu cara yang mudah adalah dengan menggunakan metode iterasi. Metode iterasi adalah metode yang menggantikan nilai $T(n)$ dengan nilai-nilai sebelumnya sampai diperoleh pola umum.
 Contoh:
@@ -98,7 +93,7 @@ Kedalaman rekursi dari fungsi faktorial adalah $n$, sehingga kompleksitas ruang 
 ### Soal 1
 Tulislah program dalam bahasa C yang menggunakan algoritma rekursif untuk menghitung nilai dari $x^y$, dimana $x$ dan $y$ adalah bilangan bulat positif yang diinputkan oleh user. Asumsikan bahwa $x^0 = 1$.
 
-Kumpulkan [di sini!](https://docs.google.com/forms/d/e/1FAIpQLSfiOjS0CERe6HPc6ngqU4dnk3XTeARjVET-eJNAc9TN21EICA/viewform?usp=sf_link)!
+Kumpulkan [di sini!](https://docs.google.com/forms/d/e/1FAIpQLSfiOjS0CERe6HPc6ngqU4dnk3XTeARjVET-eJNAc9TN21EICA/viewform?usp=sf_link)
 
 
 Referensi
