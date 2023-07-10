@@ -127,3 +127,225 @@ int main()
     return 0;
 }
 ```
+
+# Adjacency List
+
+Adjacency list representasi dari graph yang memanfaatkan linked list.  Ide dari perepresentasian dengan menggunakan Adjacency List adalah dengan hanya menyimpan daftar dari vertex-vertex lain yang memiliki edge yang terhubung dengan suatu vertex. Dalam hal ini, secara mudah dapat dikatakan bahwa adjacency list merepresentasikan graph sebagai array dari beberapa linked list.
+
+Sebagai contoh, terdapat graph berikut:
+
+![](./adjacency-list-graph.png)
+
+Maka, graph di atas dapat direpresentasikan menjadi linked list seperti gambar di bawah ini:
+
+![](./adjacency-list-representation.png)
+
+Kenapa harus menggunakan adjacency list? Karena masalah utama dari penggunaan adjacency matrix adalah penggunaan memory yang menghabiskan sebanyak $V^2$ memory untuk graf dengan banyak vertex sebanyak $V$, sehingga tidak memungkinkan untuk graf dengan ukuran besar.
+
+## Struktur Adjacency List
+
+```C
+// Node yang merepresentasikan edge di adjacency list
+typedef struct Node {
+    int dest;
+    struct Node* next;
+} Node;
+
+// Structure graph
+typedef struct Graph {
+    int numVertices;
+    Node** adjList;
+} Graph;
+```
+
+## Membuat Node Baru
+
+```C
+Node* createNode(int dest) {
+    Node* newNode = (Node*)malloc(sizeof(Node));
+    newNode->dest = dest;
+    newNode->next = NULL;
+    return newNode;
+}
+```
+
+## Membuat Graph (Fixed Vertex)
+
+```C
+Graph* createGraph(int numVertices) {
+    Graph* graph = (Graph*)malloc(sizeof(Graph));
+    graph->numVertices = numVertices;
+
+    // Membuat array dari adjacency list
+    graph->adjList = (Node**)malloc(numVertices * sizeof(Node*));
+
+    // Isi nilai setiap adjacency list dengan NULL 
+    for (int i = 0; i < numVertices; ++i) {
+        graph->adjList[i] = NULL;
+    }
+
+    return graph;
+}
+```
+
+## Menambahkan Edge pada Undirected Graph
+
+```C
+void addEdge(Graph* graph, int src, int dest) {
+    // Tambahkan edge dari vertex source ke vertex destination
+    Node* newNode = createNode(dest);
+    newNode->next = graph->adjList[src];
+    graph->adjList[src] = newNode;
+
+    // Tambahkan edge dari vertex destination ke vertex source
+    newNode = createNode(src);
+    newNode->next = graph->adjList[dest];
+    graph->adjList[dest] = newNode;
+}
+```
+
+## Menampilkan Graph (Berdasarkan Vertex dan Vertex Tetangganya)
+
+```C
+void printGraph(Graph* graph) {
+    for (int v = 0; v < graph->numVertices; ++v) {
+        Node* temp = graph->adjList[v];
+        printf("Adjacency list of vertex %d\n", v);
+        while (temp) {
+            printf("%d -> ", temp->dest);
+            temp = temp->next;
+        }
+        printf("NULL\n");
+    }
+}
+```
+
+## Membebaskan Memory dari Graph yang Sudah Tidak Terpakai
+
+```C
+void destroyGraph(Graph* graph) {
+    if (graph) {
+        if (graph->adjList) {
+            for (int i = 0; i < graph->numVertices; ++i) {
+                Node* temp = graph->adjList[i];
+                while (temp) {
+                    Node* prev = temp;
+                    temp = temp->next;
+                    free(prev);
+                }
+            }
+            free(graph->adjList);
+        }
+        free(graph);
+    }
+}
+```
+
+## Implementasi Lengkap
+
+```C
+#include <stdio.h>
+#include <stdlib.h>
+
+// Node to represent an edge in the adjacency list
+typedef struct Node {
+    int dest;
+    struct Node* next;
+} Node;
+
+// Graph structure
+typedef struct Graph {
+    int numVertices;
+    Node** adjList;
+} Graph;
+
+// Function to create a new node
+Node* createNode(int dest) {
+    Node* newNode = (Node*)malloc(sizeof(Node));
+    newNode->dest = dest;
+    newNode->next = NULL;
+    return newNode;
+}
+
+// Function to create a graph with 'numVertices' vertices
+Graph* createGraph(int numVertices) {
+    Graph* graph = (Graph*)malloc(sizeof(Graph));
+    graph->numVertices = numVertices;
+
+    // Create an array of adjacency lists
+    graph->adjList = (Node**)malloc(numVertices * sizeof(Node*));
+
+    // Initialize each adjacency list as empty
+    for (int i = 0; i < numVertices; ++i) {
+        graph->adjList[i] = NULL;
+    }
+
+    return graph;
+}
+
+// Function to add an edge to an undirected graph
+void addEdge(Graph* graph, int src, int dest) {
+    // Add an edge from src to dest
+    Node* newNode = createNode(dest);
+    newNode->next = graph->adjList[src];
+    graph->adjList[src] = newNode;
+
+    // Add an edge from dest to src
+    newNode = createNode(src);
+    newNode->next = graph->adjList[dest];
+    graph->adjList[dest] = newNode;
+}
+
+// Function to print the graph
+void printGraph(Graph* graph) {
+    for (int v = 0; v < graph->numVertices; ++v) {
+        Node* temp = graph->adjList[v];
+        printf("Adjacency list of vertex %d\n", v);
+        while (temp) {
+            printf("%d -> ", temp->dest);
+            temp = temp->next;
+        }
+        printf("NULL\n");
+    }
+}
+
+// Function to free the dynamically allocated memory for the graph
+void destroyGraph(Graph* graph) {
+    if (graph) {
+        if (graph->adjList) {
+            for (int i = 0; i < graph->numVertices; ++i) {
+                Node* temp = graph->adjList[i];
+                while (temp) {
+                    Node* prev = temp;
+                    temp = temp->next;
+                    free(prev);
+                }
+            }
+            free(graph->adjList);
+        }
+        free(graph);
+    }
+}
+
+int main() {
+    // Membuat graph dengan 5 vertex
+    Graph* graph = createGraph(5);
+
+    // Menambahkan edge
+    addEdge(graph, 0, 1);
+    addEdge(graph, 0, 4);
+    addEdge(graph, 1, 2);
+    addEdge(graph, 1, 3);
+    addEdge(graph, 1, 4);
+    addEdge(graph, 2, 3);
+    addEdge(graph, 3, 4);
+
+    // Menampilkan graph
+    printGraph(graph);
+
+    // Membebaskan memory dari graph
+    destroyGraph(graph);
+    
+    return 0;
+}
+```
