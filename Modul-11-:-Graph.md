@@ -1,5 +1,8 @@
 # Non Linear Data Structure 
 Struktur data non linear merupakan struktur data yang tidak tersusun secara barisan atau linear sehingga struktur data ini berbeda dengan array dan linked list yang telah kita pelajari sebelumnya. Penyusunan data dalam struktur data non linear dilakukan dengan lebih kompleks seperti penyusunan hirarki dan keterhubungan antar element yang lebih banyak. Adapun jenis dari struktur data non linear adalah tree dan graph yang mana akan kita bahas pada pertemuan hari ini. 
+
+![image](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/assets/94579033/de41afdd-160a-4b3f-bb7a-729520e9be50)
+
  
 # Definisi Graph
 Graph adalah salah satu jenis dari struktur data non linear. Adapun terdapat beberapa istilah atau terminologi yang perlu dipahami mengenai graph yaitu:
@@ -10,4 +13,10 @@ Graph adalah salah satu jenis dari struktur data non linear. Adapun terdapat beb
 
 Untuk lebih memahami perhatikan gambar berikut:
 
-![](https://www.researchgate.net/profile/Valeria-Fionda/publication/50591619/figure/fig3/AS:667872535773189@1536244629217/a-An-example-of-undirected-graph-and-b-an-example-of-directed-graph.png)
+![image](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/assets/94579033/a652a465-00cb-40be-8284-cc5cbbecdad7)
+
+Dapat dilihat perbedaan edge atau simpul dari kedua contoh graph di atas. Pada gambar sebelah kiri menunjukkan panah yang mana mengartikan edge dari vertex ke vertexnnya tetapi pada vertex sebelah kanan edge hanya berupa garis biasa yang menunjukkan bahwa tidak ada arah pada edgenya. Maksud dari arah disini adalah perpindahan vertex sebagai contoh:
+- `A -> B` : Artinya dari vertex A dapat menelusuri atau mengakses ke vertex B tetapi tidak sebaliknya.
+- `A - B`  : Artinya dari vertex A dapat menelusuri atau mengakses ke vertex B dan sebaliknya.
+
+Lalu bagaimana cara mengimplementasikan struktur data graph ke dalam bahasa pemograman bahasa C? Jawabannya adalah ada beberapa metode tetapi pada pembelajaran kali ini hanya akan dibahas dua metode yaitu `Adjcency List` dan `Adjcency Graph`.
