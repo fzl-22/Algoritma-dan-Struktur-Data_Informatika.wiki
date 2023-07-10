@@ -19,4 +19,12 @@ Dapat dilihat perbedaan edge atau simpul dari kedua contoh graph di atas. Pada g
 - `A -> B` : Artinya dari vertex A dapat menelusuri atau mengakses ke vertex B tetapi tidak sebaliknya.
 - `A - B`  : Artinya dari vertex A dapat menelusuri atau mengakses ke vertex B dan sebaliknya.
 
-Lalu bagaimana cara mengimplementasikan struktur data graph ke dalam bahasa pemograman bahasa C? Jawabannya adalah ada beberapa metode tetapi pada pembelajaran kali ini hanya akan dibahas dua metode yaitu `Adjcency List` dan `Adjcency Graph`.
+Lalu bagaimana cara mengimplementasikan struktur data graph ke dalam bahasa pemograman bahasa C? Jawabannya adalah ada beberapa metode tetapi pada pembelajaran kali ini hanya akan dibahas dua metode yaitu `Adjacency List` dan `Adjacency Graph`.
+
+# Adjacency Matrix
+Adjacency Matrix merupakan metode pengimplementasian graph menggunakan matrix 2D dengan ukuran n x n. Setiap indeks mewakili satu hubungan atau satu edge antar vertex. Perhatikan contoh berikut:
+
+![image](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/assets/94579033/16714567-f2cb-47a3-b97a-151f271dbdfc)
+
+Pada gambar di atas dapat dilihat bahwa 
+
