@@ -134,11 +134,11 @@ Adjacency list representasi dari graph yang memanfaatkan linked list.  Ide dari 
 
 Sebagai contoh, terdapat graph berikut:
 
-![](./adjacency-list-graph.png)
+![](https://www.programiz.com/sites/tutorial2program/files/adjacency-list-graph.png)
 
 Maka, graph di atas dapat direpresentasikan menjadi linked list seperti gambar di bawah ini:
 
-![](./adjacency-list-representation.png)
+![](https://www.programiz.com/sites/tutorial2program/files/adjacency-list-representation.png)
 
 Kenapa harus menggunakan adjacency list? Karena masalah utama dari penggunaan adjacency matrix adalah penggunaan memory yang menghabiskan sebanyak $V^2$ memory untuk graf dengan banyak vertex sebanyak $V$, sehingga tidak memungkinkan untuk graf dengan ukuran besar.
 
