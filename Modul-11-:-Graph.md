@@ -247,19 +247,16 @@ void destroyGraph(Graph* graph) {
 #include <stdio.h>
 #include <stdlib.h>
 
-// Node to represent an edge in the adjacency list
 typedef struct Node {
     int dest;
     struct Node* next;
 } Node;
 
-// Graph structure
 typedef struct Graph {
     int numVertices;
     Node** adjList;
 } Graph;
 
-// Function to create a new node
 Node* createNode(int dest) {
     Node* newNode = (Node*)malloc(sizeof(Node));
     newNode->dest = dest;
@@ -267,7 +264,6 @@ Node* createNode(int dest) {
     return newNode;
 }
 
-// Function to create a graph with 'numVertices' vertices
 Graph* createGraph(int numVertices) {
     Graph* graph = (Graph*)malloc(sizeof(Graph));
     graph->numVertices = numVertices;
@@ -283,7 +279,6 @@ Graph* createGraph(int numVertices) {
     return graph;
 }
 
-// Function to add an edge to an undirected graph
 void addEdge(Graph* graph, int src, int dest) {
     // Add an edge from src to dest
     Node* newNode = createNode(dest);
@@ -296,7 +291,6 @@ void addEdge(Graph* graph, int src, int dest) {
     graph->adjList[dest] = newNode;
 }
 
-// Function to print the graph
 void printGraph(Graph* graph) {
     for (int v = 0; v < graph->numVertices; ++v) {
         Node* temp = graph->adjList[v];
@@ -309,7 +303,6 @@ void printGraph(Graph* graph) {
     }
 }
 
-// Function to free the dynamically allocated memory for the graph
 void destroyGraph(Graph* graph) {
     if (graph) {
         if (graph->adjList) {
