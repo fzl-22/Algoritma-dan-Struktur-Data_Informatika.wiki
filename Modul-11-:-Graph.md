@@ -113,6 +113,7 @@ void printGraph(struct Graph *graph)
 ```
 Untuk menampilkan graph maka caranya sama saja dengan menampilkan array 2D yaitu menggunakan nested loop yang masing - masing dari 0 hingga jumlah vertex pada graph.
 
+## Implementasi Lengkap
 Adapun berikut kode full dari implementasi graph menggunakan metode `Adjacency Matrix`:
 ```C
 #include <stdio.h>
