@@ -12,3 +12,4 @@ Welcome to the Algoritma-dan-Struktur-Data_Informatika wiki!
 - [Modul 8. Single Linked-List-Circular](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-8-:-Circular-Single-Linked-List)
 - [Modul 9. Double Linked-List-Circular](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-9-:-Circular-Double-Linked-List)
 - [Modul 10. Algoritma Rekursif](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-10.-Algoritma-Rekursif)
+- [Modul 11. Graph](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-11-:-Graph)
