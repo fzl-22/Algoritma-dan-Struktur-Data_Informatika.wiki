@@ -29,6 +29,52 @@ Adjacency Matrix merupakan metode pengimplementasian graph menggunakan matrix 2D
 Pada gambar di atas dapat dilihat bahwa terdapat sebuah tabel matrix berukuran n x n yang mana n adalah jumlah vertex dari graph. Kemudian perhatikan pada setiap index terdapat angka `0` yang mengartikan bahwa pada index tersebut tidak terdapat keterhubungan atau edge seperti `index[1][0]` yang bernilai `0` karena tidak ada edge yang mengarah dari vertex 1 ke vertex 0. Namun, coba perhatikan pada `index[0][1]` bernilai 1 yang menandakan terdapat edge antar vertex tersebut. 
 
 Adapun untuk implementasinya perhatikan contoh berikut:
+## Mendeklarasikan Struct Graph
+```C
+struct Graph
+{
+    int numVertices;
+    int **adjMatrix;
+};
+```
+Graph yang akan kita deklarasikan memiliki dua data yang penting untuk disimpan yaitu `numVertices` yang menandkan jumlah vertex yang disimpan dan `**adjMatrix` adalah array2D yang akan menyimpan indeks matrix 2D sehingga diperlukan penggunaan double pointer.
+## Mendeklarasikan Graph
+```C
+// Fungsi untuk membuat graph dengan vertex awal
+struct Graph *createGraph()
+{
+    struct Graph *graph = (struct Graph *)malloc(sizeof(struct Graph));
+    graph->numVertices = 0;
+    graph->adjMatrix = NULL;
+    return graph;
+}
+```
+Pada kode di atas dilakukan pembuatan awal graph sehingga tidak memiliki node. Untuk itu pada numVertices diberikan value 0 karena tidak terdapat vartives pada graph tersebut begitu pula dengan adjMatrix yang bernilai NULL.
+
+## Menambahkan Vertex
+```C
+// Fungsi untuk menambahkan vertex baru ke dalam graph
+void addVertex(struct Graph *graph)
+{
+    int newVertices = graph->numVertices + 1;
+
+    // Alokasi memori untuk adjacency matrix baru
+    graph->adjMatrix = (int **)realloc(graph->adjMatrix, newVertices * sizeof(int *));
+    graph->adjMatrix[newVertices - 1] = (int *)malloc(newVertices * sizeof(int));
+
+    int i;
+    for (i = 0; i < newVertices; i++)
+    {
+        graph->adjMatrix[i] = (int *)realloc(graph->adjMatrix[i], newVertices * sizeof(int));
+        graph->adjMatrix[i][newVertices - 1] = 0;
+        graph->adjMatrix[newVertices - 1][i] = 0;
+    }
+
+    graph->numVertices++;
+}
+```
+Kode di atas adalah fungsi untuk menambahkan vertex pada graph yang telah dideklarasikan. Dapat dilihat jumlah dari numVertices dilakukan penambahan dengan 1 di akhir fungsi. Kemudian, dilakukan alokasi memori menggunakan `realloc` yaitu mengalokasikan memori baru dengan ukuran baru. Fungsi realloc menerima dua parameter yang mana dapat dilihat pada kode di atas yaitu `(graph->adjMatrix)` yaitu memori awal dari alokasi data lama ke data baru dan `newVertices * sizeof(int))` untuk mendeklarasikan ukuran dari memori yang dialokasikan. Kemudian pada vertices baru dengan enggunakan `graph->adjMatrix[newVertices - 1]` dilakukan alokasi memori sejumlah banyak vertices yang baru. Lalu bagaimana dengan vertices yang lama?
+Pada kode selanjutnya dilakukan looping kepada seluruh vertices yang ada untuk memperbarui jumlah kolom yang per vertices muat dan dilanjutkan dengan pengalokasian nilai pada vertices baru dengan nilai 0 karena belum memiliki edge. 
 ```C
 #include <stdio.h>
 #include <stdlib.h>
