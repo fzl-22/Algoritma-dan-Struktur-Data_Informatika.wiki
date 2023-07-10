@@ -75,6 +75,45 @@ void addVertex(struct Graph *graph)
 ```
 Kode di atas adalah fungsi untuk menambahkan vertex pada graph yang telah dideklarasikan. Dapat dilihat jumlah dari numVertices dilakukan penambahan dengan 1 di akhir fungsi. Kemudian, dilakukan alokasi memori menggunakan `realloc` yaitu mengalokasikan memori baru dengan ukuran baru. Fungsi realloc menerima dua parameter yang mana dapat dilihat pada kode di atas yaitu `(graph->adjMatrix)` yaitu memori awal dari alokasi data lama ke data baru dan `newVertices * sizeof(int))` untuk mendeklarasikan ukuran dari memori yang dialokasikan. Kemudian pada vertices baru dengan enggunakan `graph->adjMatrix[newVertices - 1]` dilakukan alokasi memori sejumlah banyak vertices yang baru. Lalu bagaimana dengan vertices yang lama?
 Pada kode selanjutnya dilakukan looping kepada seluruh vertices yang ada untuk memperbarui jumlah kolom yang per vertices muat dan dilanjutkan dengan pengalokasian nilai pada vertices baru dengan nilai 0 karena belum memiliki edge. 
+
+## Operasi Menambahkan Edge
+```C
+// Fungsi untuk menambahkan sisi antara dua simpul dalam graph
+void addEdge(struct Graph *graph, int src, int dest)
+{
+    if (src >= 0 && src < graph->numVertices && dest >= 0 && dest < graph->numVertices)
+    {
+        graph->adjMatrix[src][dest] = 1;
+        graph->adjMatrix[dest][src] = 1;
+    }
+    else
+    {
+        printf("Invalid vertex!\n");
+    }
+}
+```
+Untuk menambahkan edge perlu dipastikan bahwa vertices dari src atau asal dan dst atau tujuannya adalah. Oleh karena itu dilakukan pengecekan terlebih dahulu apakah vertex yang akan digunakan valid atau tidak. Jika vertex telah dipastikan aman maka akses index vertex tersebut dan ubah nilainya menjadi 1.
+
+## Menampilkan Graph
+```C
+// Fungsi untuk mencetak adjacency matrix
+void printGraph(struct Graph *graph)
+{
+    int i, j;
+    for (i = 0; i < graph->numVertices; i++)
+    {
+        for (j = 0; j < graph->numVertices; j++)
+        {
+            printf("%d ", graph->adjMatrix[i][j]);
+        }
+        printf("\n");
+    }
+    printf("\n");
+}
+```
+Untuk menampilkan graph maka caranya sama saja dengan menampilkan array 2D yaitu menggunakan nested loop yang masing - masing dari 0 hingga jumlah vertex pada graph.
+
+Adapun berikut kode full dari implementasi graph menggunakan metode `Adjacency Matrix`:
 ```C
 #include <stdio.h>
 #include <stdlib.h>
@@ -147,30 +186,26 @@ void printGraph(struct Graph *graph)
 int main()
 {
     struct Graph *graph = createGraph();
-
-    // Tampilkan adjacency matrix sebelum penambahan vertex
-    printf("Adjacency matrix sebelum penambahan vertex:\n");
     printGraph(graph);
+    int pilihan;
+    do
+    {
+        printGraph(graph);
+        printf("Menu\n1.Buat Vertex Baru\n2.Buat Edge\nMasukkan pilihan : ");
+        scanf("%d", &pilihan);
+        if (pilihan == 1)
+        {
+            addVertex(graph);
+        }
+        else if (pilihan == 2)
+        {
+            int src, dst;
+            scanf("%d %d", &src, &dst);
+            addEdge(graph, src, dst);
+        }
+        system("cls");
 
-    addVertex(graph);
-    addVertex(graph);
-    addVertex(graph);
-    addVertex(graph);
-
-    // Tampilkan adjacency matrix setelah penambahan vertex
-    printf("Adjacency matrix setelah penambahan vertex:\n");
-    printGraph(graph);
-
-    addEdge(graph, 0, 1);
-    addEdge(graph, 0, 3);
-    addEdge(graph, 1, 2);
-    addEdge(graph, 2, 3);
-
-    // Tampilkan adjacency matrix setelah penambahan sisi
-    printf("Adjacency matrix setelah penambahan sisi:\n");
-    printGraph(graph);
-
-    return 0;
+    } while (pilihan != 0);
 }
 ```
 
