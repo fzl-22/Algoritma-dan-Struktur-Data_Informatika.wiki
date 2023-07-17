@@ -28,7 +28,7 @@ Cara kerja fungsi Traversal Post-order adalah sebagai berikut :
 # Implementasi 
 Berikut ini implementasi konsep Tree Data Structure dalam bahasa C :
 
-### Membuat Node 
+### Menginisiasi Node
 ```c
 #include <stdio.h>
 #include <stdlib.h>
@@ -38,6 +38,37 @@ struct node
     int item;
     struct node *left;
     struct node *right;
+};
+```
+
+### Fungsi Menambahkan Node
+```c
+struct node *createNode(int value)
+{
+    struct node *newNode = malloc(sizeof(struct node));
+    newNode->item = value;
+    newNode->left = NULL;
+    newNode->right = NULL;
+
+    return newNode;
+};
+```
+
+### Fungsi Insert Left
+```c
+struct node *insertLeft(struct node *root, int value)
+{
+    root->left = createNode(value);
+    return root->left;
+};
+```
+
+### Fungsi Insert Right
+```c
+struct node *insertRight(struct node *root, int value)
+{
+    root->right = createNode(value);
+    return root->right;
 };
 ```
 
@@ -78,37 +109,6 @@ void postorderTraversal(struct node *root){
     postorderTraversal(root->right);
     printf("%d -> ", root->item);
 }
-```
-
-### Fungsi Membuat Node
-```c
-struct node *createNode(int value)
-{
-    struct node *newNode = malloc(sizeof(struct node));
-    newNode->item = value;
-    newNode->left = NULL;
-    newNode->right = NULL;
-
-    return newNode;
-};
-```
-
-### Fungsi Insert Left
-```c
-struct node *insertLeft(struct node *root, int value)
-{
-    root->left = createNode(value);
-    return root->left;
-};
-```
-
-### Fungsi Insert Right
-```c
-struct node *insertRight(struct node *root, int value)
-{
-    root->right = createNode(value);
-    return root->right;
-};
 ```
 
 ### Main Program
