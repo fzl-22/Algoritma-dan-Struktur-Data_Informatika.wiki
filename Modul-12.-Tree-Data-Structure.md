@@ -124,10 +124,10 @@ int main(){
     printf("Inorder Traversal \n");
     inorderTraversal(root);
 
-    printf("Preorder Traversal \n");
+    printf("\nPreorder Traversal \n");
     preorderTraversal(root);
 
-    printf("Postorder Traversal \n");
+    printf("\nPostorder Traversal \n");
     postorderTraversal(root);
 }
 ```
