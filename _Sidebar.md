@@ -12,3 +12,4 @@
 - [Modul 9. Double Linked-List-Circular](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-9-:-Circular-Double-Linked-List)
 - [Modul 10. Algoritma Rekursif](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-10.-Algoritma-Rekursif)
 - [Modul 11. Graph](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-11-:-Graph)
+- [Modul 12. Tree Data Structure](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Informatika/wiki/Modul-12.-Tree-Data-Structure )
